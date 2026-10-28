@@ -1,6 +1,6 @@
 # Calculadora de TGCF (PWA)
 
-Calculadora de mínimos y simulación de las pruebas físicas del **Anexo II de la Orden DEF/15/2026**.
+Calculadora de mínimos, simulación (Anexo II, evaluación periódica/permanencia) e ingreso y academias (Anexo III) de la **Orden DEF/15/2026**.
 Se instala en el móvil como una app (sin APK ni tienda) y funciona sin conexión.
 
 ## Contenido de la carpeta
