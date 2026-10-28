@@ -5,7 +5,7 @@
 
 
 
-<meta name="description" content="Calculadora de pruebas físicas TGCF: mínimos y simulación según el Anexo II de la Orden DEF/15/2026.">
+<meta name="description" content="Calculadora de pruebas físicas TGCF: mínimos, simulación e ingreso/academias según los Anexos II y III de la Orden DEF/15/2026.">
 <meta name="theme-color" content="#070a09">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -13,14 +13,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TGCF">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>TGCF // Sistema de evaluación física</title><link rel="stylesheet" href="styles.css?v=34"></head><body><noscript><p class="noscript-msg">Esta calculadora necesita JavaScript activado.</p></noscript><div class="app">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>TGCF // Sistema de evaluación física</title><link rel="stylesheet" href="styles.css?v=35"></head><body><noscript><p class="noscript-msg">Esta calculadora necesita JavaScript activado.</p></noscript><div class="app">
 <header class="app-header">
  <button type="button" id="themeBtn" class="theme-btn" aria-label="Cambiar a modo claro" title="Cambiar a modo claro">🌙</button>
  <div class="brand"><div class="brand-mark"><img src="icons/logo.png" alt="TGCF" width="512" height="512" decoding="async"></div><div><h1><svg class="brand-title" viewBox="0 0 206 60" aria-label="TGCF" fill="currentColor"><polygon points="0,0 44,0 44,12 0,12"/><polygon points="16,16 28,16 28,60 16,60"/><polygon points="54,10 64,0 98,0 98,12 66,12 66,28 54,28"/><polygon points="54,32 66,32 66,48 86,48 86,38 98,38 98,50 88,60 64,60 54,50"/><polygon points="76,26 98,26 98,38 76,38"/><polygon points="108,10 118,0 152,0 152,12 120,12 120,28 108,28"/><polygon points="108,32 120,32 120,48 152,48 152,60 118,60 108,50"/><polygon points="162,0 174,0 174,60 162,60"/><polygon points="178,0 206,0 206,12 178,12"/><polygon points="178,26 200,26 200,38 178,38"/></svg></h1><div class="brand-sub">Calculadora de TGCF</div></div></div>
  <div class="header-meta"><div class="reloj" id="reloj"></div></div>
 </header>
-<div class="note"><b>BASE NORMATIVA</b> · Anexo II de la Orden DEF/15/2026 · Marcas del baremo sin interpolación.</div>
-<div class="tabs" role="tablist" aria-label="Secciones"><button type="button" class="tab active" role="tab" id="tab-min" aria-selected="true" aria-controls="min" tabindex="0">MÍNIMO</button><button type="button" class="tab" role="tab" id="tab-sim" aria-selected="false" aria-controls="sim" tabindex="-1">SIMULACIÓN</button></div>
+<div class="note"><b>BASE NORMATIVA</b> · Anexos II y III de la Orden DEF/15/2026 · Marcas del baremo sin interpolación.</div>
+<div class="tabs" role="tablist" aria-label="Secciones"><button type="button" class="tab active" role="tab" id="tab-min" aria-selected="true" aria-controls="min" tabindex="0">MÍNIMO</button><button type="button" class="tab" role="tab" id="tab-sim" aria-selected="false" aria-controls="sim" tabindex="-1">SIMULACIÓN</button><button type="button" class="tab" role="tab" id="tab-ing" aria-selected="false" aria-controls="ing" tabindex="-1">INGRESO</button></div>
 
 <div id="min" class="card" role="tabpanel" aria-labelledby="tab-min">
  <div class="section-head"><div><div class="section-kicker">Requisito de aptitud</div><h2 class="section-title">Mínimo operativo</h2><div class="section-desc">Selecciona sexo y edad para conocer la marca necesaria para alcanzar los 20 puntos.</div></div></div>
@@ -41,6 +41,25 @@
  </div>
  <div id="simout" aria-live="polite"></div>
 </div>
+<div id="ing" class="card oculto" role="tabpanel" aria-labelledby="tab-ing">
+ <div class="section-head"><div><div class="section-kicker">Anexo III · Orden DEF/15/2026</div><h2 class="section-title">Ingreso y academias</h2><div class="section-desc">Marcas mínimas para entrar en los centros de formación y para superar cada curso. La permanencia (evaluación periódica) está en MÍNIMO y SIMULACIÓN.</div></div></div>
+ <div class="grid">
+  <div class="field"><label for="igrp">Escala / cuerpo</label><select id="igrp" aria-label="Escala o cuerpo"></select></div>
+  <div class="field"><label for="iet">Etapa</label><select id="iet" aria-label="Etapa"></select></div>
+  <div class="field"><label>Sexo</label><div class="seg" role="radiogroup" aria-label="Sexo"><input type="hidden" id="isex" value="M"><button id="h4" type="button" class="segbtn active" role="radio" aria-checked="true" data-v="M">Hombre</button><button id="h5" type="button" class="segbtn" role="radio" aria-checked="false" tabindex="-1" data-v="F">Mujer</button></div></div>
+ </div>
+ <div class="small" id="igrpdesc"></div>
+ <div id="iout" aria-live="polite"></div>
+ <div class="tests ing-tests">
+  <div><label for="ipush">Flexiones</label><input id="ipush" maxlength="8" autocomplete="off" type="text" inputmode="numeric" autocapitalize="off" spellcheck="false" placeholder="reps"></div>
+  <div><label for="iplank">Plancha</label><input id="iplank" maxlength="8" autocomplete="off" type="text" inputmode="decimal" autocapitalize="off" spellcheck="false" placeholder="0:44"></div>
+  <div><label for="irun">Carrera 2.000 m</label><input id="irun" maxlength="8" autocomplete="off" type="text" inputmode="decimal" autocapitalize="off" spellcheck="false" placeholder="10:10"></div>
+  <div><label for="iagil">Agilidad · Circuito</label><input id="iagil" maxlength="8" autocomplete="off" type="text" inputmode="decimal" autocapitalize="off" spellcheck="false" placeholder="15,0"></div>
+  <div id="iswimbox"><label for="iswim">Soltura acuática 50 m</label><input id="iswim" maxlength="8" autocomplete="off" type="text" inputmode="decimal" autocapitalize="off" spellcheck="false" placeholder="1:00"></div>
+ </div>
+ <div id="iresult" aria-live="polite"></div>
+ <details class="ing-all"><summary>Ver todas las etapas de esta escala</summary><div class="ing-scroll" id="iall"></div></details>
+</div>
 <details class="aviso aviso-full">
  <summary>Aviso legal y exención de responsabilidad</summary>
  <ol>
@@ -48,7 +67,7 @@
   <li><b>Solo vale el BOE.</b> La calificación oficial de «Apto» o «No Apto» la determina el órgano evaluador con el texto vigente de la norma. Los resultados de esta calculadora no tienen validez oficial.</li>
   <li><b>Posibles errores.</b> Puede haber errores de transcripción o de cálculo. Los resultados no garantizan ni sustituyen el resultado de ninguna prueba real.</li>
   <li><b>Vigencia y cambios.</b> Las pruebas de evaluación periódica son aplicables desde el 1 de enero de 2027, y la persona titular de la Subsecretaría de Defensa puede modificar los anexos. La calculadora no se actualiza automáticamente.</li>
-  <li><b>Alcance.</b> No incluye las pruebas y marcas de ingreso y formación (Anexo III), la prueba de soltura acuática ni las exigencias superiores que se establezcan para determinados destinos o cursos.</li>
+  <li><b>Alcance.</b> Incluye el Anexo II (evaluación periódica / permanencia) y el Anexo III (ingreso y formación en los centros docentes militares), transcritos del BOE. No incluye las exigencias superiores que se establezcan para determinados destinos o cursos, ni el texto del punto 3 del apartado cuarto del Anexo III (cuerpos comunes). Comprueba siempre la convocatoria vigente.</li>
   <li><b>Limitación de responsabilidad.</b> El autor no se hace responsable de las decisiones que se tomen a partir de los resultados ni de los daños que pudieran derivarse del uso de esta herramienta.</li>
   <li><b>Salud.</b> Antes de preparar o realizar las pruebas conviene consultar a un profesional sanitario. Esta herramienta no sustituye al reconocimiento médico previo que exige la norma.</li>
   <li><b>Privacidad.</b> La calculadora no recoge ni envía ningún dato: todo se calcula en tu dispositivo. Solo se guarda tu preferencia de modo claro u oscuro y una copia de la propia aplicación para que funcione sin conexión. El servicio de alojamiento web puede registrar datos técnicos de conexión (por ejemplo, la dirección IP) según su propia política.</li>
@@ -59,4 +78,4 @@
  <p>Herramienta orientativa basada en el Anexo II de la Orden DEF/15/2026 (BOE 21-01-2026). No es oficial ni vinculante: la calificación oficial la determina el órgano evaluador con la norma vigente. Pueden existir errores; el autor no se responsabiliza del uso de los resultados.</p>
 </details>
 </div>
-<script src="app.js?v=24" defer></script></body></html>
+<script src="app.js?v=25" defer></script></body></html>

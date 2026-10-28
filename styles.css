@@ -439,3 +439,18 @@ html[data-theme="light"] .reloj{background:rgba(230,240,230,.6);color:#1b7a47;fi
 html[data-theme="light"] .reloj{filter:drop-shadow(2px 2px 0 rgba(120,170,130,.8))!important}
 .reloj{font-family:var(--mono)!important;font-weight:800;font-size:1.5rem;letter-spacing:2px;font-variant-numeric:tabular-nums;line-height:1;filter:none!important;text-shadow:0 0 8px rgba(75,227,140,.4)}
 html[data-theme="light"] .reloj{text-shadow:none}
+/* ===== Pestaña INGRESO ===== */
+select{width:100%;padding:12px 13px;border:1px solid #3a493e;border-radius:3px;outline:none;color:var(--text);background:#090f0b;font-family:var(--mono);font-size:1rem;letter-spacing:.5px;min-height:46px;cursor:pointer}
+html[data-theme="light"] select{background:#eef3ea}
+select:focus{border-color:#38d27d;box-shadow:0 0 0 3px rgba(56,210,125,.2)}
+#ing .small{margin:4px 0 12px;opacity:.85}
+#ing .grid{grid-template-columns:1fr 1fr}#ing .grid .field:first-child{grid-column:1/-1}
+.ing-tests{margin-top:14px}
+.ing-ok{color:var(--green);font-weight:800}.ing-no{color:var(--red);font-weight:800}
+.status.pend{color:#c9d3c4;border-color:#5c6b60}
+.ing-all{margin-top:14px}.ing-all summary{cursor:pointer}
+.ing-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px}.ing-scroll table{min-width:520px}
+#ing table{margin-top:8px}
+input.bad{border-color:var(--red)!important}
+@media(max-width:430px){#ing .grid{grid-template-columns:1fr}}
+.tab{min-width:0}

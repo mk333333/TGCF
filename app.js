@@ -451,7 +451,7 @@ function setExento(on){
 }
 function simChange(){fillSimMins();simCalc()}
 function minCalc(){if(!validateAge('mage')){document.getElementById('minout').innerHTML=banner();return}minimum(+mage.value,msex.value)}
-function show(id,b){document.getElementById('min').classList.toggle('oculto',id!=='min');document.getElementById('sim').classList.toggle('oculto',id!=='sim');document.querySelectorAll('.tab').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-selected','false');x.tabIndex=-1});b.classList.add('active');b.setAttribute('aria-selected','true');b.tabIndex=0;if(id==='min')minCalc();else simCalc()}
+function show(id,b){['min','sim','ing'].forEach(function(k){document.getElementById(k).classList.toggle('oculto',id!==k)});document.querySelectorAll('.tab').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-selected','false');x.tabIndex=-1});b.classList.add('active');b.setAttribute('aria-selected','true');b.tabIndex=0;if(id==='min')minCalc();else if(id==='sim')simCalc();else ingCalc()}
 
 /* ===== Táctil: mantener pulsado un instante y deslizar para subir/bajar valores =====
    Si el dedo se mueve antes de que se active, la página se desplaza con normalidad. */
@@ -601,10 +601,99 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
 }
 
 ;
+
+/* ===== INGRESO Y ACADEMIAS · Anexo III (marcas mínimas; flexiones/plancha: mayor o igual; carrera/agilidad/natación: menor o igual) ===== */
+const ING=[
+ {id:'tropa',n:'Tropa y marinería',d:'Escalas de tropa y marinería.',sw:false,et:['Ingreso','Fin de la fase de formación militar general','Fin de la enseñanza de formación'],
+  push:{H:[9,13,15],M:[5,7,8]},plank:{H:[40,44,48],M:[40,44,48]},run:{H:[714,706,690],M:[778,762,754]},agil:{H:[15.4,15.2,15.0],M:[17.1,16.9,16.7]}},
+ {id:'cg',n:'Oficiales y suboficiales · Cuerpos Generales e Inf. de Marina',d:'Escalas de oficiales y de suboficiales de los Cuerpos Generales del Ejército de Tierra, de la Armada, del Ejército del Aire y del Espacio y del Cuerpo de Infantería de Marina. Si el acceso exige titulación universitaria o de técnico superior, las marcas de ingreso son las del curso previo al de incorporación.',sw:true,
+  et:['Ingreso (carrera y complemento)','Curso 1.º','Curso 2.º','Curso 3.º','Curso 4.º','Curso 5.º'],
+  push:{H:[18,20,22,24,26,28],M:[10,12,13,14,15,16]},plank:{H:[44,48,52,56,60,64],M:[44,48,52,56,60,64]},
+  run:{H:[610,594,576,562,546,530],M:[674,656,642,626,610,594]},agil:{H:[15.0,14.8,14.6,14.4,14.2,14.0],M:[16.7,16.5,16.3,16.1,15.9,15.7]},
+  swim:{H:[60,59,58,56,55,54],M:[68,67,66,64,63,62]}},
+ {id:'int',n:'Oficiales · Intendencia e Ingenieros de la Armada',d:'Escalas de oficiales de los Cuerpos de Intendencia del Ejército de Tierra, de la Armada y del Ejército del Aire y del Espacio, y escala de oficiales de los Cuerpos de Ingenieros de la Armada. Para militar de complemento se exigen las mismas marcas que para militar de carrera.',sw:true,
+  et:['Ingreso','Curso 1.º','Curso 2.º'],
+  push:{H:[9,13,14],M:[6,7,7]},plank:{H:[44,50,52],M:[44,50,52]},run:{H:[698,666,642],M:[722,706,682]},agil:{H:[15.6,15.4,15.3],M:[17.0,16.9,16.8]},
+  swim:{H:[82,81,72],M:[95,94,80]}},
+ {id:'cc',n:'Oficiales · Ingenieros Politécnicos, Jurídico, Intervención, Sanidad y Músicas',d:'Oficiales (y escala técnica) de Ingenieros Politécnicos del ET y del EA, escala técnica de los Cuerpos de Ingenieros de la Armada, oficiales de los Cuerpos Jurídico Militar y Militar de Intervención, oficiales y oficiales enfermeros del Cuerpo Militar de Sanidad, y oficiales y suboficiales del Cuerpo de Músicas Militares. Para militar de complemento se exigen las mismas marcas que para militar de carrera.',sw:true,
+  et:['Ingreso','Fin del periodo de formación (1 año)'],
+  push:{H:[9,13],M:[6,7]},plank:{H:[44,50],M:[44,50]},run:{H:[698,666],M:[722,706]},agil:{H:[15.6,15.4],M:[17.0,16.9]},
+  swim:{H:[82,79],M:[95,94]}}
+];
+function ingG(){const g=document.getElementById('igrp').value;return ING.find(x=>x.id===g)||ING[0]}
+function fmtSw(x){return x>=60?Math.floor(x/60)+':'+String(x%60).padStart(2,'0'):x+' s'}
+function ingInit(){
+  const gs=document.getElementById('igrp');
+  if(!gs.options.length)ING.forEach(g=>{const o=document.createElement('option');o.value=g.id;o.textContent=g.n;gs.appendChild(o)});
+  ingFillEt();
+}
+function ingFillEt(){
+  const g=ingG(),es=document.getElementById('iet'),prev=es.selectedIndex;
+  while(es.firstChild)es.removeChild(es.firstChild);
+  g.et.forEach((t,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=t;es.appendChild(o)});
+  es.selectedIndex=(prev>=0&&prev<g.et.length)?prev:0;
+  document.getElementById('iswimbox').style.display=g.sw?'':'none';
+  document.getElementById('igrpdesc').textContent=g.d;
+}
+function ingGroupChange(){ingFillEt();ingCalc()}
+function ingKey(s){return s==='F'?'M':'H'}/* en la app M=hombre, F=mujer; en las tablas del Anexo III H=hombre, M=mujer */
+function ingMarks(g,s,i){s=ingKey(s);return {push:g.push[s][i],plank:g.plank[s][i],run:g.run[s][i],agil:g.agil[s][i],swim:g.sw?g.swim[s][i]:null}}
+function ingAll(g,s){
+  s=ingKey(s);
+  const rows=[['Flexiones (rep.)','push',v=>String(v)],['Plancha','plank',fmtSw],['Carrera 2.000 m','run',fmtSec],['Agilidad (s)','agil',v=>String(v.toFixed(1)).replace('.',',')]];
+  if(g.sw)rows.push(['Soltura acuática 50 m','swim',fmtSw]);
+  const t=document.createElement('table');
+  const hr=t.insertRow();const th0=document.createElement('th');th0.textContent='Prueba';hr.appendChild(th0);
+  g.et.forEach(e=>{const th=document.createElement('th');th.textContent=e;hr.appendChild(th)});
+  rows.forEach(r=>{const tr=t.insertRow();tr.insertCell().textContent=r[0];g[r[1]][s].forEach(v=>{tr.insertCell().textContent=r[2](v)})});
+  const box=document.getElementById('iall');while(box.firstChild)box.removeChild(box.firstChild);box.appendChild(t);
+}
+function ingCalc(){
+  ingInit();
+  const g=ingG(),s=document.getElementById('isex').value,i=+document.getElementById('iet').value||0;
+  const m=ingMarks(g,s,i);
+  const lbl=g.et[i];
+  const defs=[['Flexo-extensiones',m.push+' repeticiones o más',null],['Plancha isométrica',fmtSw(m.plank)+' o más',null],['Carrera 2.000 m',fmtSec(m.run)+' o menos',null],['Circuito agilidad-velocidad',String(m.agil.toFixed(1)).replace('.',',')+' s o menos',null]];
+  if(m.swim!==null)defs.push(['Soltura acuática (50 m)',fmtSw(m.swim)+' o menos',null]);
+  let html='<table><tr><th>Prueba</th><th>Marca exigida · '+esc(lbl)+'</th></tr>';
+  defs.forEach(d=>{html+='<tr><td>'+esc(d[0])+'</td><td>'+esc(d[1])+'</td></tr>'});
+  html+='</table>';
+  document.getElementById('iout').innerHTML=html;
+  ingAll(g,s);
+  ingCheck();
+}
+function ingCheck(){
+  const g=ingG(),s=document.getElementById('isex').value,i=+document.getElementById('iet').value||0,m=ingMarks(g,s,i);
+  const out=document.getElementById('iresult');while(out.firstChild)out.removeChild(out.firstChild);
+  const items=[];
+  const vp=document.getElementById('ipush').value.trim();
+  const vpl=document.getElementById('iplank').value.trim(),vr=document.getElementById('irun').value.trim(),va=document.getElementById('iagil').value.trim(),vs=document.getElementById('iswim').value.trim();
+  function bad(id,b,msg){const el=document.getElementById(id);el.classList.toggle('bad',b);}
+  const pP=vp===''?null:(/^\d+$/.test(vp)&&+vp<=500?+vp:NaN);
+  const pPl=vpl===''?null:parseTime(vpl),pR=vr===''?null:parseTime(vr),pA=va===''?null:parseAgil(va),pS=(g.sw&&vs!=='')?parseTime(vs):null;
+  bad('ipush',pP!==null&&isNaN(pP));bad('iplank',pPl!==null&&(isNaN(pPl)||pPl>3599));bad('irun',pR!==null&&(isNaN(pR)||pR<180||pR>3599));bad('iagil',pA!==null&&(isNaN(pA)||pA<5||pA>60));bad('iswim',pS!==null&&(isNaN(pS)||pS>3599));
+  const anyBad=[pP,pPl,pR,pA,pS].some(v=>v!==null&&isNaN(v))||(pPl!==null&&pPl>3599)||(pR!==null&&(pR<180||pR>3599))||(pA!==null&&(pA<5||pA>60))||(pS!==null&&pS>3599);
+  if(anyBad){const d=document.createElement('div');d.className='err-banner';d.setAttribute('role','alert');d.appendChild(document.createTextNode('⚠ PARÁMETRO NO VÁLIDO'));const sm=document.createElement('small');sm.textContent='Revisa los campos marcados en rojo.';d.appendChild(sm);out.appendChild(d);return}
+  const T=[['Flexo-extensiones',pP,v=>v>=m.push,String(m.push)],['Plancha',pPl,v=>v>=m.plank,fmtSw(m.plank)],['Carrera 2.000 m',pR,v=>v<=m.run,fmtSec(m.run)],['Agilidad',pA,v=>v<=m.agil,String(m.agil.toFixed(1)).replace('.',',')]];
+  if(m.swim!==null)T.push(['Soltura acuática',pS,v=>v<=m.swim,fmtSw(m.swim)]);
+  const given=T.filter(t=>t[1]!==null);
+  if(!given.length)return;
+  const tb=document.createElement('table');const hr=tb.insertRow();['Prueba','Tu marca','Resultado'].forEach(x=>{const th=document.createElement('th');th.textContent=x;hr.appendChild(th)});
+  let allOk=true;
+  given.forEach(t=>{const ok=t[2](t[1]);if(!ok)allOk=false;const tr=tb.insertRow();tr.insertCell().textContent=t[0];tr.insertCell().textContent=(t[0]==='Agilidad'?String(t[1]).replace('.',','):(t[0]==='Flexo-extensiones'?String(t[1]):fmtSec(t[1])));const c=tr.insertCell();c.textContent=ok?'✔ Cumple':'✘ No llega';c.className=ok?'ing-ok':'ing-no'});
+  out.appendChild(tb);
+  const st=document.createElement('div');st.className='status '+(given.length===T.length?(allOk?'':'no'):'');
+  if(given.length===T.length){st.textContent=allOk?'APTO · '+g.et[i]:'NO APTO · '+g.et[i];if(!allOk)st.classList.add('no')}
+  else{st.textContent='Faltan pruebas por introducir';st.classList.add('pend')}
+  out.appendChild(st);
+}
+
 /* ===== Eventos (antes en atributos HTML; ahora sin scripts en línea) ===== */
 (function(){
   (function(){var el=document.getElementById('themeBtn');if(el)el.addEventListener('click',function(event){(function(){toggleTheme()}).call(el)})})();
   (function(){var el=document.getElementById('tab-min');if(el)el.addEventListener('click',function(event){(function(){show('min',this)}).call(el)})})();
+  (function(){var el=document.getElementById('tab-ing');if(el)el.addEventListener('click',function(event){show('ing',el)})})();
+  (function(){var g=document.getElementById('igrp');if(g)g.addEventListener('change',ingGroupChange);var e=document.getElementById('iet');if(e)e.addEventListener('change',ingCalc);['ipush','iplank','irun','iagil','iswim'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('input',function(){if(id!=='ipush')cleanInput(el);ingCheck()})});var h4=document.getElementById('h4'),h5=document.getElementById('h5');if(h4)h4.addEventListener('click',function(){setSex('isex','M',h4,ingCalc)});if(h5)h5.addEventListener('click',function(){setSex('isex','F',h5,ingCalc)})})();
   (function(){var el=document.getElementById('tab-sim');if(el)el.addEventListener('click',function(event){(function(){show('sim',this)}).call(el)})})();
   (function(){var el=document.getElementById('mage');if(el)el.addEventListener('input',function(event){(function(){minCalc()}).call(el)})})();
   (function(){var el=document.getElementById('mage');if(el)el.addEventListener('change',function(event){(function(){minCalc()}).call(el)})})();
