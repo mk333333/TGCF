@@ -2,7 +2,7 @@
    Estrategia: red primero y copia local como respaldo (así se ven las actualizaciones
    en cuanto hay conexión y la app sigue funcionando sin ella).
    Si cambias algún archivo, sube también este y aumenta VERSION. */
-const VERSION = 'tgcf-v39';
+const VERSION = 'tgcf-v40';
 const ARCHIVOS = [
   './',
   'index.html',
@@ -15,7 +15,7 @@ const ARCHIVOS = [
   'icons/icon-maskable-512.png',
   'icons/apple-touch-icon.png',
   'icons/favicon-32.png',
-  'icons/logo-264.webp?v=2'
+  'icons/logo-264.webp?v=3'
 ];
 
 self.addEventListener('install', function (e) {
