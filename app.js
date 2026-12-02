@@ -611,15 +611,42 @@ const ING=[
   push:{H:[18,20,22,24,26,28],M:[10,12,13,14,15,16]},plank:{H:[44,48,52,56,60,64],M:[44,48,52,56,60,64]},
   run:{H:[610,594,576,562,546,530],M:[674,656,642,626,610,594]},agil:{H:[15.0,14.8,14.6,14.4,14.2,14.0],M:[16.7,16.5,16.3,16.1,15.9,15.7]},
   swim:{H:[60,59,58,56,55,54],M:[68,67,66,64,63,62]}},
- {id:'int',n:'Oficiales · Intendencia e Ingenieros de la Armada',d:'Escalas de oficiales de los Cuerpos de Intendencia del Ejército de Tierra, de la Armada y del Ejército del Aire y del Espacio, y escala de oficiales de los Cuerpos de Ingenieros de la Armada. Para militar de complemento se exigen las mismas marcas que para militar de carrera.',sw:true,
+ {id:'int',n:'Oficiales · Intendencia e Ingenieros de la Armada',d:'Escalas de oficiales de los Cuerpos de Intendencia del Ejército de Tierra, de la Armada y del Ejército del Aire y del Espacio, y escala de oficiales de los Cuerpos de Ingenieros de la Armada. Para militar de complemento se exigen las mismas marcas que para militar de carrera. Nota: el BOE imprime la carrera del curso 2.º como «10,42´´» y «11,22´´»; aquí se interpreta como 10´42´´ y 11´22´´.',sw:true,
   et:['Ingreso','Curso 1.º','Curso 2.º'],
   push:{H:[9,13,14],M:[6,7,7]},plank:{H:[44,50,52],M:[44,50,52]},run:{H:[698,666,642],M:[722,706,682]},agil:{H:[15.6,15.4,15.3],M:[17.0,16.9,16.8]},
   swim:{H:[82,81,72],M:[95,94,80]}},
- {id:'cc',n:'Oficiales · Ingenieros Politécnicos, Jurídico, Intervención, Sanidad y Músicas',d:'Oficiales (y escala técnica) de Ingenieros Politécnicos del ET y del EA, escala técnica de los Cuerpos de Ingenieros de la Armada, oficiales de los Cuerpos Jurídico Militar y Militar de Intervención, oficiales y oficiales enfermeros del Cuerpo Militar de Sanidad, y oficiales y suboficiales del Cuerpo de Músicas Militares. Para militar de complemento se exigen las mismas marcas que para militar de carrera.',sw:true,
+ {id:'cc',n:'Oficiales · Ingenieros Politécnicos, Jurídico, Intervención, Sanidad y Músicas',d:'Oficiales (y escala técnica) de Ingenieros Politécnicos del ET y del EA, escala técnica de los Cuerpos de Ingenieros de la Armada, oficiales de los Cuerpos Jurídico Militar y Militar de Intervención, oficiales y oficiales enfermeros del Cuerpo Militar de Sanidad, y oficiales y suboficiales del Cuerpo de Músicas Militares. Para militar de complemento se exigen las mismas marcas que para militar de carrera. En los centros de formación de los Cuerpos Comunes hay que alcanzar los niveles de aptitud física de egreso una sola vez a lo largo del curso académico y, al menos, un mes antes de la fecha prevista de finalización de los planes de estudios.',sw:true,
   et:['Ingreso','Fin del periodo de formación (1 año)'],
   push:{H:[9,13],M:[6,7]},plank:{H:[44,50],M:[44,50]},run:{H:[698,666],M:[722,706]},agil:{H:[15.6,15.4],M:[17.0,16.9]},
-  swim:{H:[82,79],M:[95,94]}}
+  swim:{H:[82,79],M:[95,94]}},
+ {id:'med',n:'Oficiales Sanidad · Medicina (ingreso sin titulación)',d:'Ingreso sin exigencia de titulación universitaria y superación de los planes de estudios para el acceso a la escala de oficiales del Cuerpo Militar de Sanidad, especialidad fundamental Medicina. Para quienes acceden con créditos adquiridos, las marcas de ingreso son las del curso previo al de incorporación.',sw:true,
+  et:['Ingreso','Curso 1.º','Curso 2.º','Curso 3.º','Curso 4.º','Curso 5.º','Curso 6.º'],
+  push:{H:[14,15,16,17,18,18,18],M:[7,8,9,10,11,11,11]},plank:{H:[44,48,52,56,60,60,60],M:[44,48,52,56,60,60,60]},
+  run:{H:[642,626,610,594,586,586,586],M:[706,690,674,656,650,650,650]},agil:{H:[15.6,15.4,15.2,15.0,14.8,14.8,14.8],M:[16.9,16.8,16.7,16.6,16.5,16.5,16.5]},
+  swim:{H:[71,70,69,68,67,67,67],M:[81,80,79,78,77,77,77]}},
+ {id:'m45',n:'Promoción interna y cambio de cuerpo · mayores de 45 años',d:'Mayores de 45 años en promoción interna y promoción para cambio de cuerpo, para el ingreso y los cursos de las escalas de los Cuerpos Generales e Infantería de Marina (hasta el curso 5.º) y de Medicina sin titulación (hasta el curso 6.º). No incluye circuito de agilidad. Los menores de 45 usan las tablas de su escala. Con titulación universitaria o de técnico superior, el ingreso usa las marcas del curso previo al de incorporación.',sw:true,noAg:true,
+  et:['Ingreso','Curso 1.º','Curso 2.º','Curso 3.º','Curso 4.º','Curso 5.º','Curso 6.º'],
+  push:{H:[9,11,13,15,17,18,18],M:[7,8,9,10,10,11,11]},plank:{H:[44,48,52,56,56,56,56],M:[44,48,52,56,56,56,56]},
+  run:{H:[656,650,640,630,620,610,610],M:[706,690,674,666,650,650,650]},
+  swim:{H:[82,79,72,65,65,65,65],M:[95,90,80,70,70,70,70]}},
+ {id:'perm',n:'Acceso a servicio permanente · complemento y tropa (puntos)',d:'Fases selectivas para el acceso a una relación de servicios de carácter permanente de los militares de complemento (Ley 17/1999) y de tropa y marinería. Cada prueba da de 0 a 5 puntos, con un máximo de 15 en total. En los límites que el BOE repite (55 flexiones en hombres, 37 en mujeres) se aplica la banda de menos puntos.',sw:false,pts:true}
 ];
+const PTS={
+ H:{push:['+55','44-55','34-43','24-33','11-23','0-10'],plank:['+4:00','4:00-2:40','2:39-1:25','1:24-0:40','0:39-0:25','-0:25'],run:['-6:51','6:51-8:10','8:11-9:30','9:31-10:50','10:51-12:10','+12:10'],agil:['-12,8','12,8-13,7','13,8-14,8','14,9-15,2','15,3-16,2','+16,2']},
+ M:{push:['+37','30-37','22-29','14-21','6-13','0-5'],plank:['+4:00','4:00-2:40','2:39-1:25','1:24-0:40','0:39-0:25','-0:25'],run:['-7:55','7:55-9:14','9:15-10:34','10:35-11:54','11:55-13:54','+13:54'],agil:['-14,1','14,1-14,8','14,9-15,8','15,9-16,8','16,9-17,8','+17,8']}
+};
+/* umbrales: puntos 5..1 (el resto, 0). push/plank: mínimo; run/agil: máximo (5 = estrictamente menor) */
+const PTL={
+ H:{push:[56,44,34,24,11],plank:[241,160,85,40,25],run:[411,490,570,650,730],agil:[12.8,13.7,14.8,15.2,16.2]},
+ M:{push:[38,30,22,14,6],plank:[241,160,85,40,25],run:[475,554,634,714,834],agil:[14.1,14.8,15.8,16.8,17.8]}
+};
+function ptsOf(s,t,v){
+  const L=PTL[s][t];
+  if(t==='push'||t==='plank'){for(let k=0;k<5;k++)if(v>=L[k])return 5-k;return 0}
+  if(v<L[0])return 5;
+  for(let k=1;k<5;k++)if(v<=L[k])return 5-k;
+  return 0;
+}
 function ingG(){const g=document.getElementById('igrp').value;return ING.find(x=>x.id===g)||ING[0]}
 function fmtSw(x){return x>=60?Math.floor(x/60)+':'+String(x%60).padStart(2,'0'):x+' s'}
 function ingInit(){
@@ -630,17 +657,20 @@ function ingInit(){
 function ingFillEt(){
   const g=ingG(),es=document.getElementById('iet'),prev=es.selectedIndex;
   while(es.firstChild)es.removeChild(es.firstChild);
-  g.et.forEach((t,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=t;es.appendChild(o)});
-  es.selectedIndex=(prev>=0&&prev<g.et.length)?prev:0;
+  (g.et||[]).forEach((t,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=t;es.appendChild(o)});
+  es.selectedIndex=(prev>=0&&prev<(g.et||[]).length)?prev:0;
   document.getElementById('iswimbox').style.display=g.sw?'':'none';
+  document.getElementById('iagil').parentElement.style.display=(g.noAg)?'none':'';
+  document.getElementById('iet').parentElement.style.display=g.pts?'none':'';
   document.getElementById('igrpdesc').textContent=g.d;
 }
 function ingGroupChange(){ingFillEt();ingCalc()}
 function ingKey(s){return s==='F'?'M':'H'}/* en la app M=hombre, F=mujer; en las tablas del Anexo III H=hombre, M=mujer */
-function ingMarks(g,s,i){s=ingKey(s);return {push:g.push[s][i],plank:g.plank[s][i],run:g.run[s][i],agil:g.agil[s][i],swim:g.sw?g.swim[s][i]:null}}
+function ingMarks(g,s,i){s=ingKey(s);return {push:g.push[s][i],plank:g.plank[s][i],run:g.run[s][i],agil:g.agil?g.agil[s][i]:null,swim:g.sw?g.swim[s][i]:null}}
 function ingAll(g,s){
   s=ingKey(s);
-  const rows=[['Flexiones (rep.)','push',v=>String(v)],['Plancha','plank',fmtSw],['Carrera 2.000 m','run',fmtSec],['Agilidad (s)','agil',v=>String(v.toFixed(1)).replace('.',',')]];
+  const rows=[['Flexiones (rep.)','push',v=>String(v)],['Plancha','plank',fmtSw],['Carrera 2.000 m','run',fmtSec]];
+  if(g.agil)rows.push(['Agilidad (s)','agil',v=>String(v.toFixed(1)).replace('.',',')]);
   if(g.sw)rows.push(['Soltura acuática 50 m','swim',fmtSw]);
   const t=document.createElement('table');
   const hr=t.insertRow();const th0=document.createElement('th');th0.textContent='Prueba';hr.appendChild(th0);
@@ -650,10 +680,14 @@ function ingAll(g,s){
 }
 function ingCalc(){
   ingInit();
-  const g=ingG(),s=document.getElementById('isex').value,i=+document.getElementById('iet').value||0;
+  const g=ingG(),s=document.getElementById('isex').value;
+  if(g.pts){ingPtsTable(s);const b=document.getElementById('iall');while(b.firstChild)b.removeChild(b.firstChild);document.querySelector('.ing-all').style.display='none';ingCheck();return}
+  document.querySelector('.ing-all').style.display='';
+  const i=+document.getElementById('iet').value||0;
   const m=ingMarks(g,s,i);
   const lbl=g.et[i];
-  const defs=[['Flexo-extensiones',m.push+' repeticiones o más',null],['Plancha isométrica',fmtSw(m.plank)+' o más',null],['Carrera 2.000 m',fmtSec(m.run)+' o menos',null],['Circuito agilidad-velocidad',String(m.agil.toFixed(1)).replace('.',',')+' s o menos',null]];
+  const defs=[['Flexo-extensiones',m.push+' repeticiones o más',null],['Plancha isométrica',fmtSw(m.plank)+' o más',null],['Carrera 2.000 m',fmtSec(m.run)+' o menos',null]];
+  if(m.agil!==null)defs.push(['Circuito agilidad-velocidad',String(m.agil.toFixed(1)).replace('.',',')+' s o menos',null]);
   if(m.swim!==null)defs.push(['Soltura acuática (50 m)',fmtSw(m.swim)+' o menos',null]);
   let html='<table><tr><th>Prueba</th><th>Marca exigida · '+esc(lbl)+'</th></tr>';
   defs.forEach(d=>{html+='<tr><td>'+esc(d[0])+'</td><td>'+esc(d[1])+'</td></tr>'});
@@ -663,18 +697,20 @@ function ingCalc(){
   ingCheck();
 }
 function ingCheck(){
-  const g=ingG(),s=document.getElementById('isex').value,i=+document.getElementById('iet').value||0,m=ingMarks(g,s,i);
+  const g=ingG(),s=document.getElementById('isex').value,i=g.pts?0:(+document.getElementById('iet').value||0),m=g.pts?{}:ingMarks(g,s,i);
   const out=document.getElementById('iresult');while(out.firstChild)out.removeChild(out.firstChild);
   const items=[];
   const vp=document.getElementById('ipush').value.trim();
   const vpl=document.getElementById('iplank').value.trim(),vr=document.getElementById('irun').value.trim(),va=document.getElementById('iagil').value.trim(),vs=document.getElementById('iswim').value.trim();
   function bad(id,b,msg){const el=document.getElementById(id);el.classList.toggle('bad',b);}
   const pP=vp===''?null:(/^\d+$/.test(vp)&&+vp<=500?+vp:NaN);
-  const pPl=vpl===''?null:parseTime(vpl),pR=vr===''?null:parseTime(vr),pA=va===''?null:parseAgil(va),pS=(g.sw&&vs!=='')?parseTime(vs):null;
+  const pPl=vpl===''?null:parseTime(vpl),pR=vr===''?null:parseTime(vr),pA=(va===''||g.noAg)?null:parseAgil(va),pS=(g.sw&&vs!=='')?parseTime(vs):null;
   bad('ipush',pP!==null&&isNaN(pP));bad('iplank',pPl!==null&&(isNaN(pPl)||pPl>3599));bad('irun',pR!==null&&(isNaN(pR)||pR<180||pR>3599));bad('iagil',pA!==null&&(isNaN(pA)||pA<5||pA>60));bad('iswim',pS!==null&&(isNaN(pS)||pS>3599));
   const anyBad=[pP,pPl,pR,pA,pS].some(v=>v!==null&&isNaN(v))||(pPl!==null&&pPl>3599)||(pR!==null&&(pR<180||pR>3599))||(pA!==null&&(pA<5||pA>60))||(pS!==null&&pS>3599);
   if(anyBad){const d=document.createElement('div');d.className='err-banner';d.setAttribute('role','alert');d.appendChild(document.createTextNode('⚠ PARÁMETRO NO VÁLIDO'));const sm=document.createElement('small');sm.textContent='Revisa los campos marcados en rojo.';d.appendChild(sm);out.appendChild(d);return}
-  const T=[['Flexo-extensiones',pP,v=>v>=m.push,String(m.push)],['Plancha',pPl,v=>v>=m.plank,fmtSw(m.plank)],['Carrera 2.000 m',pR,v=>v<=m.run,fmtSec(m.run)],['Agilidad',pA,v=>v<=m.agil,String(m.agil.toFixed(1)).replace('.',',')]];
+  if(g.pts){ingPtsResult(out,ingKey(s),pP,pPl,pR,pA);return}
+  const T=[['Flexo-extensiones',pP,v=>v>=m.push,String(m.push)],['Plancha',pPl,v=>v>=m.plank,fmtSw(m.plank)],['Carrera 2.000 m',pR,v=>v<=m.run,fmtSec(m.run)]];
+  if(m.agil!==null)T.push(['Agilidad',pA,v=>v<=m.agil,String(m.agil.toFixed(1)).replace('.',',')]);
   if(m.swim!==null)T.push(['Soltura acuática',pS,v=>v<=m.swim,fmtSw(m.swim)]);
   const given=T.filter(t=>t[1]!==null);
   if(!given.length)return;
@@ -685,6 +721,29 @@ function ingCheck(){
   const st=document.createElement('div');st.className='status '+(given.length===T.length?(allOk?'':'no'):'');
   if(given.length===T.length){st.textContent=allOk?'APTO · '+g.et[i]:'NO APTO · '+g.et[i];if(!allOk)st.classList.add('no')}
   else{st.textContent='Faltan pruebas por introducir';st.classList.add('pend')}
+  out.appendChild(st);
+}
+
+
+function ingPtsTable(s){
+  const k=ingKey(s),box=document.getElementById('iout');
+  const t=document.createElement('table');const hr=t.insertRow();
+  ['Prueba','5 pts','4 pts','3 pts','2 pts','1 pt','0 pts'].forEach(x=>{const th=document.createElement('th');th.textContent=x;hr.appendChild(th)});
+  [['Flexiones','push'],['Plancha','plank'],['Carrera 2.000 m','run'],['Agilidad (s)','agil']].forEach(r=>{const tr=t.insertRow();tr.insertCell().textContent=r[0];PTS[k][r[1]].forEach(v=>{tr.insertCell().textContent=v})});
+  const w=document.createElement('div');w.className='ing-scroll';w.appendChild(t);
+  while(box.firstChild)box.removeChild(box.firstChild);box.appendChild(w);
+}
+function ingPtsResult(out,k,pP,pPl,pR,pA){
+  const T=[['Flexo-extensiones',pP,'push',String],['Plancha',pPl,'plank',fmtSec],['Carrera 2.000 m',pR,'run',fmtSec],['Agilidad',pA,'agil',v=>String(v).replace('.',',')]];
+  const given=T.filter(t=>t[1]!==null);
+  if(!given.length)return;
+  const tb=document.createElement('table');const hr=tb.insertRow();['Prueba','Tu marca','Puntos'].forEach(x=>{const th=document.createElement('th');th.textContent=x;hr.appendChild(th)});
+  let sum=0;
+  given.forEach(t=>{const p=ptsOf(k,t[2],t[1]);sum+=p;const tr=tb.insertRow();tr.insertCell().textContent=t[0];tr.insertCell().textContent=t[3](t[1]);tr.insertCell().textContent=String(p)});
+  out.appendChild(tb);
+  const st=document.createElement('div');st.className='status';
+  st.textContent='PUNTOS · '+Math.min(sum,15)+' / 15'+(given.length<T.length?' (faltan pruebas)':'')+(sum>15?' · tope de 15':'');
+  if(given.length<T.length)st.classList.add('pend');
   out.appendChild(st);
 }
 
