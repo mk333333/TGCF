@@ -604,32 +604,32 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
 
 /* ===== INGRESO Y ACADEMIAS · Anexo III (marcas mínimas; flexiones/plancha: mayor o igual; carrera/agilidad/natación: menor o igual) ===== */
 const ING=[
- {id:'tropa',n:'Tropa y marinería',d:'Escalas de tropa y marinería.',sw:false,et:['Ingreso','Fin de la fase de formación militar general','Fin de la enseñanza de formación'],
+ {id:'tropa',s:'Tropa y marinería',n:'Tropa y marinería',d:'Escalas de tropa y marinería.',sw:false,et:['Ingreso','Fin de la fase de formación militar general','Fin de la enseñanza de formación'],
   push:{H:[9,13,15],M:[5,7,8]},plank:{H:[40,44,48],M:[40,44,48]},run:{H:[714,706,690],M:[778,762,754]},agil:{H:[15.4,15.2,15.0],M:[17.1,16.9,16.7]}},
- {id:'cg',n:'Oficiales y suboficiales · Cuerpos Generales e Inf. de Marina',d:'Escalas de oficiales y de suboficiales de los Cuerpos Generales del Ejército de Tierra, de la Armada, del Ejército del Aire y del Espacio y del Cuerpo de Infantería de Marina. Si el acceso exige titulación universitaria o de técnico superior, las marcas de ingreso son las del curso previo al de incorporación.',sw:true,
+ {id:'cg',s:'Cuerpos Generales / I. Marina',n:'Oficiales y suboficiales · Cuerpos Generales e Inf. de Marina',d:'Escalas de oficiales y de suboficiales de los Cuerpos Generales del Ejército de Tierra, de la Armada, del Ejército del Aire y del Espacio y del Cuerpo de Infantería de Marina. Si el acceso exige titulación universitaria o de técnico superior, las marcas de ingreso son las del curso previo al de incorporación.',sw:true,
   et:['Ingreso (carrera y complemento)','Curso 1.º','Curso 2.º','Curso 3.º','Curso 4.º','Curso 5.º'],
   push:{H:[18,20,22,24,26,28],M:[10,12,13,14,15,16]},plank:{H:[44,48,52,56,60,64],M:[44,48,52,56,60,64]},
   run:{H:[610,594,576,562,546,530],M:[674,656,642,626,610,594]},agil:{H:[15.0,14.8,14.6,14.4,14.2,14.0],M:[16.7,16.5,16.3,16.1,15.9,15.7]},
   swim:{H:[60,59,58,56,55,54],M:[68,67,66,64,63,62]}},
- {id:'int',n:'Oficiales · Intendencia e Ingenieros de la Armada',d:'Escalas de oficiales de los Cuerpos de Intendencia del Ejército de Tierra, de la Armada y del Ejército del Aire y del Espacio, y escala de oficiales de los Cuerpos de Ingenieros de la Armada. Para militar de complemento se exigen las mismas marcas que para militar de carrera. Nota: el BOE imprime la carrera del curso 2.º como «10,42´´» y «11,22´´»; aquí se interpreta como 10´42´´ y 11´22´´.',sw:true,
+ {id:'int',s:'Intendencia / Ing. Armada',n:'Oficiales · Intendencia e Ingenieros de la Armada',d:'Escalas de oficiales de los Cuerpos de Intendencia del Ejército de Tierra, de la Armada y del Ejército del Aire y del Espacio, y escala de oficiales de los Cuerpos de Ingenieros de la Armada. Para militar de complemento se exigen las mismas marcas que para militar de carrera. Nota: el BOE imprime la carrera del curso 2.º como «10,42´´» y «11,22´´»; aquí se interpreta como 10´42´´ y 11´22´´.',sw:true,
   et:['Ingreso','Curso 1.º','Curso 2.º'],
   push:{H:[9,13,14],M:[6,7,7]},plank:{H:[44,50,52],M:[44,50,52]},run:{H:[698,666,642],M:[722,706,682]},agil:{H:[15.6,15.4,15.3],M:[17.0,16.9,16.8]},
   swim:{H:[82,81,72],M:[95,94,80]}},
- {id:'cc',n:'Oficiales · Ingenieros Politécnicos, Jurídico, Intervención, Sanidad y Músicas',d:'Oficiales (y escala técnica) de Ingenieros Politécnicos del ET y del EA, escala técnica de los Cuerpos de Ingenieros de la Armada, oficiales de los Cuerpos Jurídico Militar y Militar de Intervención, oficiales y oficiales enfermeros del Cuerpo Militar de Sanidad, y oficiales y suboficiales del Cuerpo de Músicas Militares. Para militar de complemento se exigen las mismas marcas que para militar de carrera. En los centros de formación de los Cuerpos Comunes hay que alcanzar los niveles de aptitud física de egreso una sola vez a lo largo del curso académico y, al menos, un mes antes de la fecha prevista de finalización de los planes de estudios.',sw:true,
+ {id:'cc',s:'Ingenieros, Jurídico, Sanidad…',n:'Oficiales · Ingenieros Politécnicos, Jurídico, Intervención, Sanidad y Músicas',d:'Oficiales (y escala técnica) de Ingenieros Politécnicos del ET y del EA, escala técnica de los Cuerpos de Ingenieros de la Armada, oficiales de los Cuerpos Jurídico Militar y Militar de Intervención, oficiales y oficiales enfermeros del Cuerpo Militar de Sanidad, y oficiales y suboficiales del Cuerpo de Músicas Militares. Para militar de complemento se exigen las mismas marcas que para militar de carrera. En los centros de formación de los Cuerpos Comunes hay que alcanzar los niveles de aptitud física de egreso una sola vez a lo largo del curso académico y, al menos, un mes antes de la fecha prevista de finalización de los planes de estudios.',sw:true,
   et:['Ingreso','Fin del periodo de formación (1 año)'],
   push:{H:[9,13],M:[6,7]},plank:{H:[44,50],M:[44,50]},run:{H:[698,666],M:[722,706]},agil:{H:[15.6,15.4],M:[17.0,16.9]},
   swim:{H:[82,79],M:[95,94]}},
- {id:'med',n:'Oficiales Sanidad · Medicina (ingreso sin titulación)',d:'Ingreso sin exigencia de titulación universitaria y superación de los planes de estudios para el acceso a la escala de oficiales del Cuerpo Militar de Sanidad, especialidad fundamental Medicina. Para quienes acceden con créditos adquiridos, las marcas de ingreso son las del curso previo al de incorporación.',sw:true,
+ {id:'med',s:'Sanidad · Medicina',n:'Oficiales Sanidad · Medicina (ingreso sin titulación)',d:'Ingreso sin exigencia de titulación universitaria y superación de los planes de estudios para el acceso a la escala de oficiales del Cuerpo Militar de Sanidad, especialidad fundamental Medicina. Para quienes acceden con créditos adquiridos, las marcas de ingreso son las del curso previo al de incorporación.',sw:true,
   et:['Ingreso','Curso 1.º','Curso 2.º','Curso 3.º','Curso 4.º','Curso 5.º','Curso 6.º'],
   push:{H:[14,15,16,17,18,18,18],M:[7,8,9,10,11,11,11]},plank:{H:[44,48,52,56,60,60,60],M:[44,48,52,56,60,60,60]},
   run:{H:[642,626,610,594,586,586,586],M:[706,690,674,656,650,650,650]},agil:{H:[15.6,15.4,15.2,15.0,14.8,14.8,14.8],M:[16.9,16.8,16.7,16.6,16.5,16.5,16.5]},
   swim:{H:[71,70,69,68,67,67,67],M:[81,80,79,78,77,77,77]}},
- {id:'m45',n:'Promoción interna y cambio de cuerpo · mayores de 45 años',d:'Mayores de 45 años en promoción interna y promoción para cambio de cuerpo, para el ingreso y los cursos de las escalas de los Cuerpos Generales e Infantería de Marina (hasta el curso 5.º) y de Medicina sin titulación (hasta el curso 6.º). No incluye circuito de agilidad. Los menores de 45 usan las tablas de su escala. Con titulación universitaria o de técnico superior, el ingreso usa las marcas del curso previo al de incorporación.',sw:true,noAg:true,
+ {id:'m45',s:'Promoción interna +45 años',n:'Promoción interna y cambio de cuerpo · mayores de 45 años',d:'Mayores de 45 años en promoción interna y promoción para cambio de cuerpo, para el ingreso y los cursos de las escalas de los Cuerpos Generales e Infantería de Marina (hasta el curso 5.º) y de Medicina sin titulación (hasta el curso 6.º). No incluye circuito de agilidad. Los menores de 45 usan las tablas de su escala. Con titulación universitaria o de técnico superior, el ingreso usa las marcas del curso previo al de incorporación.',sw:true,noAg:true,
   et:['Ingreso','Curso 1.º','Curso 2.º','Curso 3.º','Curso 4.º','Curso 5.º','Curso 6.º'],
   push:{H:[9,11,13,15,17,18,18],M:[7,8,9,10,10,11,11]},plank:{H:[44,48,52,56,56,56,56],M:[44,48,52,56,56,56,56]},
   run:{H:[656,650,640,630,620,610,610],M:[706,690,674,666,650,650,650]},
   swim:{H:[82,79,72,65,65,65,65],M:[95,90,80,70,70,70,70]}},
- {id:'perm',n:'Acceso a servicio permanente · complemento y tropa (puntos)',d:'Fases selectivas para el acceso a una relación de servicios de carácter permanente de los militares de complemento (Ley 17/1999) y de tropa y marinería. Cada prueba da de 0 a 5 puntos, con un máximo de 15 en total. En los límites que el BOE repite (55 flexiones en hombres, 37 en mujeres) se aplica la banda de menos puntos.',sw:false,pts:true}
+ {id:'perm',s:'Servicio permanente (puntos)',n:'Acceso a servicio permanente · complemento y tropa (puntos)',d:'Fases selectivas para el acceso a una relación de servicios de carácter permanente de los militares de complemento (Ley 17/1999) y de tropa y marinería. Cada prueba da de 0 a 5 puntos, con un máximo de 15 en total. En los límites que el BOE repite (55 flexiones en hombres, 37 en mujeres) se aplica la banda de menos puntos.',sw:false,pts:true}
 ];
 const PTS={
  H:{push:['+55','44-55','34-43','24-33','11-23','0-10'],plank:['+4:00','4:00-2:40','2:39-1:25','1:24-0:40','0:39-0:25','-0:25'],run:['-6:51','6:51-8:10','8:11-9:30','9:31-10:50','10:51-12:10','+12:10'],agil:['-12,8','12,8-13,7','13,8-14,8','14,9-15,2','15,3-16,2','+16,2']},
@@ -651,7 +651,7 @@ function ingG(){const g=document.getElementById('igrp').value;return ING.find(x=
 function fmtSw(x){return x>=60?Math.floor(x/60)+':'+String(x%60).padStart(2,'0'):x+' s'}
 function ingInit(){
   const gs=document.getElementById('igrp');
-  if(!gs.options.length)ING.forEach(g=>{const o=document.createElement('option');o.value=g.id;o.textContent=g.n;gs.appendChild(o)});
+  if(!gs.options.length)ING.forEach(g=>{const o=document.createElement('option');o.value=g.id;o.textContent=g.s||g.n;gs.appendChild(o)});
   ingFillEt();
 }
 function ingFillEt(){
@@ -662,7 +662,7 @@ function ingFillEt(){
   document.getElementById('iswimbox').style.display=g.sw?'':'none';
   document.getElementById('iagil').parentElement.style.display=(g.noAg)?'none':'';
   document.getElementById('iet').parentElement.style.display=g.pts?'none':'';
-  document.getElementById('igrpdesc').textContent=g.d;
+  const gd=document.getElementById('igrpdesc');while(gd.firstChild)gd.removeChild(gd.firstChild);const gb=document.createElement('b');gb.textContent=g.n;gd.appendChild(gb);gd.appendChild(document.createElement('br'));gd.appendChild(document.createTextNode(g.d));
 }
 function ingGroupChange(){ingFillEt();ingCalc()}
 function ingKey(s){return s==='F'?'M':'H'}/* en la app M=hombre, F=mujer; en las tablas del Anexo III H=hombre, M=mujer */
@@ -787,9 +787,12 @@ function ingPtsResult(out,k,pP,pPl,pR,pA){
   if(!box)return;
   function p2(n){return (n<10?'0':'')+n}
   function tick(){
+    if(document.hidden)return;
     var d=new Date();
     var t=p2(d.getHours())+':'+p2(d.getMinutes())+'\u2003'+p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear();
     if(box.textContent!==t)box.textContent=t;
   }
-  tick();setInterval(tick,1000);
+  /* solo cambia cada minuto: despertar justo al cambio de minuto (no cada segundo) */
+  function loop(){tick();setTimeout(loop,60000-(Date.now()%60000)+30)}
+  loop();document.addEventListener('visibilitychange',tick);
 })();

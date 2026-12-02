@@ -454,3 +454,20 @@ select:focus{border-color:#38d27d;box-shadow:0 0 0 3px rgba(56,210,125,.2)}
 input.bad{border-color:var(--red)!important}
 @media(max-width:430px){#ing .grid{grid-template-columns:1fr}}
 .tab{min-width:0}
+
+/* ===== Optimización y pulido de diseño (dic-2026) ===== */
+select{-webkit-appearance:none;appearance:none;padding-right:36px;font-size:.92rem;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;
+ background-image:linear-gradient(45deg,transparent 50%,#4be38c 50%),linear-gradient(135deg,#4be38c 50%,transparent 50%);
+ background-position:calc(100% - 19px) 52%,calc(100% - 13px) 52%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+html[data-theme="light"] select{background:linear-gradient(45deg,transparent 50%,#1b7a47 50%) calc(100% - 19px) 52%/6px 6px no-repeat,linear-gradient(135deg,#1b7a47 50%,transparent 50%) calc(100% - 13px) 52%/6px 6px no-repeat,#eef3ea}
+#igrpdesc b{display:block;margin-bottom:3px;letter-spacing:.4px}
+/* tablas anchas con columna de pruebas fija al desplazar */
+.ing-scroll table{min-width:max(100%,560px)}
+.ing-scroll th:first-child,.ing-scroll td:first-child{position:sticky;left:0;z-index:1;background:#0c130f;box-shadow:2px 0 0 rgba(75,227,140,.18)}
+html[data-theme="light"] .ing-scroll th:first-child,html[data-theme="light"] .ing-scroll td:first-child{background:#dfe8d8;box-shadow:2px 0 0 rgba(27,122,71,.2)}
+#ing table td,#ing table th{font-variant-numeric:tabular-nums}
+html.simple #ing table td{font-size:.95rem}
+html.simple #ing table th{font-size:.62rem;letter-spacing:.6px}
+/* tres pestañas caben en pantallas estrechas */
+@media(max-width:400px){html.simple .tab{font-size:.74rem!important;letter-spacing:.1px!important;padding:15px 2px!important}.tabs{gap:4px;padding:4px}}
+@media(max-width:430px){.tab,html.simple .tab{font-size:.7rem!important;letter-spacing:.15px!important;padding-left:2px!important;padding-right:2px!important;white-space:nowrap;overflow:hidden}.tab.active:before{display:none}}
