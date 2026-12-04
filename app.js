@@ -372,9 +372,9 @@ let p=minMark(pushRows,a,s,'push'), pl=minMark(plankRows,a,s,'plank'), ru=minMar
 document.getElementById('minout').innerHTML=`<table><tr><th>Prueba</th><th>Mínimo para 20 puntos</th><th>Puntos</th></tr>
 <tr><td>Flexo-extensiones</td><td>${p} repeticiones</td><td>20</td></tr>
 <tr><td>Plancha isométrica</td><td>${pl}</td><td>20</td></tr>
-<tr><td>Carrera 2.000 m</td><td>${ru}</td><td>20</td></tr>
+<tr class="tap-run" tabindex="0" data-run="${ru}" title="Doble clic o doble toque: ritmo medio por km"><td>Carrera 2.000 m</td><td>${ru}</td><td>20</td></tr>
 <tr><td>Circuito agilidad-velocidad</td><td>${ag===null?exSpan(s):String(ag).replace('.',',')+' s'}</td><td>${ag===null?'—':'20'}</td></tr></table>
-<p class="small">Para ser «Apto» con carácter general se deben alcanzar al menos 20 puntos en cada prueba. La norma permite que se establezcan exigencias superiores en determinados destinos.${ag===null?' '+(s==='F'?'Exenta':'Exento')+' del circuito de agilidad-velocidad a partir de 46 años (el Anexo II no lo barema).':''}</p>`;
+<p class="small">Para ser «Apto» con carácter general se deben alcanzar al menos 20 puntos en cada prueba. La norma permite que se establezcan exigencias superiores en determinados destinos. <b>Consejo:</b> haz doble clic (o doble toque) en la carrera para ver el ritmo medio por km.${ag===null?' '+(s==='F'?'Exenta':'Exento')+' del circuito de agilidad-velocidad a partir de 46 años (el Anexo II no lo barema).':''}</p>`;
 }
 function polar(cx,cy,r,angle){let rad=(angle-90)*Math.PI/180;return [cx+r*Math.cos(rad),cy+r*Math.sin(rad)]}
 function renderRadar(scores,sx){
@@ -746,6 +746,63 @@ function ingPtsResult(out,k,pP,pPl,pR,pA){
   if(given.length<T.length)st.classList.add('pend');
   out.appendChild(st);
 }
+
+
+/* ===== Ritmo medio por km: doble clic / doble toque en la fila de la carrera (pestaña MÍNIMO) ===== */
+(function(){
+  var out=document.getElementById('minout'),openEl=null,lastFocus=null;
+  if(!out)return;
+  function fmtPace(sec){ /* sec/km; mitad de segundo se muestra como ,5 */
+    var m=Math.floor(sec/60),s=sec-m*60,whole=Math.floor(s),half=(s-whole)>=.5;
+    return m+':'+(whole<10?'0':'')+whole+(half?',5':'');
+  }
+  function close(){
+    if(!openEl)return;
+    document.removeEventListener('keydown',onKey,true);
+    openEl.parentNode&&openEl.parentNode.removeChild(openEl);openEl=null;
+    document.documentElement.classList.remove('pop-open');
+    if(lastFocus&&lastFocus.focus){try{lastFocus.focus({preventScroll:true})}catch(_){}}
+  }
+  function onKey(e){
+    if(e.key==='Escape'){e.preventDefault();close()}
+    else if(e.key==='Tab'&&openEl){e.preventDefault();var b=openEl.querySelector('button');if(b)b.focus()}
+  }
+  function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
+  function open(row){
+    if(openEl)return;
+    var raw=(row.getAttribute('data-run')||'').trim(),total=parseTime(raw);
+    if(!total||isNaN(total)||total<=0)return;
+    lastFocus=row;
+    var pace=total/2,kmh=(2/(total/3600)).toFixed(2).replace('.',',');
+    var ov=el('div','pop-ov');ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','pop-t');
+    var box=el('div','pop-box');
+    box.appendChild(el('div','pop-kicker','[ RITMO MEDIO ]'));
+    var h=el('h3','pop-title','Tiempo medio por km');h.id='pop-t';box.appendChild(h);
+    var big=el('div','pop-big');big.appendChild(document.createTextNode(fmtPace(pace)));big.appendChild(el('span','pop-unit',' min/km'));box.appendChild(big);
+    box.appendChild(el('div','pop-sub','2.000 m en '+raw+' · '+kmh+' km/h'));
+    var tbl=el('div','pop-split');
+    [['1.er km',fmtPace(pace)],['2.º km',fmtPace(pace)],['Total',raw]].forEach(function(r){var d=el('div','pop-row');d.appendChild(el('span','',r[0]));d.appendChild(el('b','',r[1]));tbl.appendChild(d)});
+    box.appendChild(tbl);
+    box.appendChild(el('div','pop-note','Ritmo constante para marcar exactamente el mínimo.'));
+    var btn=el('button','pop-close','Cerrar');btn.type='button';btn.addEventListener('click',close);box.appendChild(btn);
+    ov.appendChild(box);
+    ov.addEventListener('click',function(e){if(e.target===ov)close()});
+    document.body.appendChild(ov);openEl=ov;document.documentElement.classList.add('pop-open');
+    document.addEventListener('keydown',onKey,true);
+    btn.focus({preventScroll:true});
+  }
+  function rowOf(t){return t&&t.closest?t.closest('.tap-run'):null}
+  out.addEventListener('dblclick',function(e){var r=rowOf(e.target);if(r){e.preventDefault();open(r)}});
+  out.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('tap-run')){e.preventDefault();open(e.target)}});
+  /* doble toque en pantallas táctiles */
+  var lt=0,lx=0,ly=0;
+  out.addEventListener('touchend',function(e){
+    var r=rowOf(e.target);if(!r){lt=0;return}
+    var c=e.changedTouches&&e.changedTouches[0],n=Date.now();
+    if(c&&n-lt<350&&Math.abs(c.clientX-lx)<28&&Math.abs(c.clientY-ly)<28){lt=0;e.preventDefault();open(r)}
+    else{lt=n;if(c){lx=c.clientX;ly=c.clientY}}
+  },{passive:false});
+})();
 
 /* ===== Eventos (antes en atributos HTML; ahora sin scripts en línea) ===== */
 (function(){
