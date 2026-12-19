@@ -581,3 +581,29 @@ html.nevado .brand h1 .brand-title{height:96px!important}
 @media(max-width:650px){html.nevado .brand h1 .brand-title{height:62px!important}}
 html.simple.nevado .brand h1 .brand-title{height:62px!important}
 @media(max-width:380px){html.nevado .brand h1 .brand-title,html.simple.nevado .brand h1 .brand-title{height:54px!important}}
+
+/* ===== Cabecera centrada, título más grande ===== */
+.app-header{justify-content:center}
+.brand{width:100%;justify-content:center;text-align:center}
+.brand>div:last-child{display:flex;flex-direction:column;align-items:center}
+.brand h1{display:flex;justify-content:center}
+.brand h1 .brand-title{height:112px!important;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html.nevado .brand h1 .brand-title{height:136px!important;cursor:pointer}
+.header-meta{position:absolute;right:26px;bottom:22px;margin-top:0!important}
+@media(max-width:1179px){.header-meta{display:none}}
+@media(max-width:650px){
+ .brand{gap:10px}.brand-mark{width:78px!important;height:78px!important}
+ .brand h1 .brand-title{height:58px!important}
+ html.nevado .brand h1 .brand-title{height:78px!important}
+ .brand-sub{letter-spacing:1.5px!important;font-size:.5rem!important}
+ .theme-btn{width:44px;height:40px}
+}
+html.simple .brand h1 .brand-title{height:58px!important}
+html.simple.nevado .brand h1 .brand-title{height:76px!important}
+@media(max-width:380px){html.simple .brand-mark,.brand-mark{width:66px!important;height:66px!important}.brand h1 .brand-title,html.simple .brand h1 .brand-title{height:48px!important}html.nevado .brand h1 .brand-title,html.simple.nevado .brand h1 .brand-title{height:64px!important}}
+/* cartel de felicitación */
+.pop-fiesta .pop-copos{margin:6px 0 2px;font-size:1.1rem;letter-spacing:6px;color:#dff0ff;text-shadow:0 0 10px rgba(180,220,255,.8)}
+.pop-fiesta-tit{margin:6px 0 10px;font:900 2.1rem var(--mono);line-height:1.1;color:#f4efc9;text-shadow:0 0 18px rgba(216,210,156,.6),0 2px 0 #000}
+.pop-fiesta-sub{font-size:.85rem;opacity:.85;margin:4px 0 16px}
+.pop-box.pop-fiesta,html[data-theme="light"] .pop-box.pop-fiesta{background:linear-gradient(180deg,#1b1f12,#0c0e08)!important;color:#f1f5e2!important;border-color:#8a9650!important}
+.pop-fiesta .pop-kicker{color:#d8d29c!important}

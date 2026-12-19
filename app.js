@@ -922,6 +922,34 @@ function ingPtsResult(out,k,pP,pPl,pR,pA){
       else if(sz==='192x192')l.href='icons/navidad-192.png?v=1';
       else l.href='icons/navidad-32.png?v=1'}
   })();
+  /* triple clic / triple toque en el título navideño: cartel de felicitación
+     (del 15 al 31 de diciembre: Navidad; del 1 al 6 de enero: Año Nuevo) */
+  (function(){
+    var n=0,t0=0,ov=null;
+    function el(tag,cls,txt){var x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x}
+    function cerrar(){if(!ov)return;document.removeEventListener('keydown',tecla,true);if(ov.parentNode)ov.parentNode.removeChild(ov);ov=null;root.classList.remove('pop-open')}
+    function tecla(e){if(e.key==='Escape'){e.preventDefault();cerrar()}}
+    function saludo(){
+      if(ov)return;
+      var anio=parseInt(h.slice(0,4),10),nuevo=h.slice(5)<='01-06'&&!(forzar&&h.slice(5)>'01-06'&&h.slice(5)<'12-15');
+      var tit=nuevo?'¡Feliz Año Nuevo!':'¡Feliz Navidad!';
+      var sub=nuevo?'Que '+anio+' venga cargado de buenas marcas y de aprobados.':'Que disfrutes de estas fiestas. ¡Y a seguir entrenando!';
+      ov=el('div','pop-ov');ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','pop-fiesta-t');
+      var box=el('div','pop-box pop-fiesta');
+      box.appendChild(el('div','pop-kicker','[ TGCF ]'));
+      box.appendChild(el('div','pop-copos','❄ ✦ ❄'));
+      var t=el('h3','pop-fiesta-tit',tit);t.id='pop-fiesta-t';box.appendChild(t);
+      box.appendChild(el('div','pop-note pop-fiesta-sub',sub));
+      var b=el('button','pop-close','Gracias');b.type='button';b.addEventListener('click',cerrar);box.appendChild(b);
+      ov.appendChild(box);ov.addEventListener('click',function(e){if(e.target===ov)cerrar()});
+      document.body.appendChild(ov);root.classList.add('pop-open');document.addEventListener('keydown',tecla,true);b.focus({preventScroll:true});
+    }
+    document.addEventListener('click',function(e){
+      var x=e.target;if(!x||!x.classList||!x.classList.contains('brand-title'))return;
+      var now=Date.now();n=(now-t0<700)?n+1:1;t0=now;
+      if(n>=3){n=0;saludo()}
+    });
+  })();
   /* capas de nieve sobre la cabecera, las pestañas y cada tarjeta */
   function capas(){
     var els=document.querySelectorAll('.app-header,.card');
