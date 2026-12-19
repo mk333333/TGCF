@@ -647,29 +647,61 @@ function ptsOf(s,t,v){
   for(let k=1;k<5;k++)if(v<=L[k])return 5-k;
   return 0;
 }
-function ingG(){const g=document.getElementById('igrp').value;return ING.find(x=>x.id===g)||ING[0]}
 function fmtSw(x){return x>=60?Math.floor(x/60)+':'+String(x%60).padStart(2,'0'):x+' s'}
+let ingMode='acad';
+function ingFillGroups(){
+  const gs=document.getElementById('igrp');const prev=gs.value;
+  while(gs.firstChild)gs.removeChild(gs.firstChild);
+  ING.filter(g=>g.id!=='m45'&&g.id!=='perm').forEach(g=>{const o=document.createElement('option');o.value=g.id;o.textContent=g.s||g.n;gs.appendChild(o)});
+  if(ING.some(g=>g.id===prev&&g.id!=='m45'&&g.id!=='perm'))gs.value=prev;
+}
 function ingInit(){
   const gs=document.getElementById('igrp');
-  if(!gs.options.length)ING.forEach(g=>{const o=document.createElement('option');o.value=g.id;o.textContent=g.s||g.n;gs.appendChild(o)});
+  if(!gs.options.length)ingFillGroups();
   ingFillEt();
+}
+function etShort(t){
+  return t.replace('Ingreso (carrera y complemento)','Ingreso').replace('Fin de la fase de formación militar general','Fin formación militar general').replace('Fin de la enseñanza de formación','Fin enseñanza de formación').replace('Fin del periodo de formación (1 año)','Fin del año de formación');
+}
+function ingG(){
+  if(ingMode==='pi')return ING.find(x=>x.id==='m45');
+  if(ingMode==='perm')return ING.find(x=>x.id==='perm');
+  const g=document.getElementById('igrp').value;return ING.find(x=>x.id===g&&x.id!=='m45'&&x.id!=='perm')||ING[0];
+}
+const MODOS={
+  acad:'Marcas para entrar en las academias y para superar cada curso. Elige tu escala o cuerpo y la etapa.',
+  pi:'Para mayores de 45 años en promoción interna o cambio de cuerpo. Con menos de 45 años se usan las marcas de tu escala.',
+  perm:'Fases selectivas para pasar a servicio permanente (militares de complemento, tropa y marinería). Se puntúa de 0 a 5 por prueba, máximo 15. Depende solo del sexo, no de la edad.'
+};
+function ingSetMode(m){
+  ingMode=m;
+  document.querySelectorAll('.ing-mode').forEach(b=>{const on=b.getAttribute('data-mode')===m;b.classList.toggle('active',on);b.setAttribute('aria-checked',on?'true':'false');b.tabIndex=on?0:-1});
+  const d=document.getElementById('imodedesc');while(d.firstChild)d.removeChild(d.firstChild);
+  d.appendChild(document.createTextNode(MODOS[m]));
+  if(m==='perm'){const b=document.createElement('button');b.type='button';b.className='ing-link';b.textContent='Evaluación periódica (por edad y sexo) →';b.addEventListener('click',function(){show('min',document.getElementById('tab-min'));window.scrollTo({top:0,behavior:'smooth'})});d.appendChild(document.createElement('br'));d.appendChild(b)}
+  document.getElementById('igrpf').hidden=(m!=='acad');
+  ingGroupChange();
 }
 function ingFillEt(){
   const g=ingG(),es=document.getElementById('iet'),prev=es.selectedIndex;
   while(es.firstChild)es.removeChild(es.firstChild);
   (g.et||[]).forEach((t,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=t;es.appendChild(o)});
   es.selectedIndex=(prev>=0&&prev<(g.et||[]).length)?prev:0;
+  const ch=document.getElementById('ietchips');while(ch.firstChild)ch.removeChild(ch.firstChild);
+  (g.et||[]).forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='chip'+(i===es.selectedIndex?' active':'');b.setAttribute('role','radio');b.setAttribute('aria-checked',i===es.selectedIndex?'true':'false');b.textContent=etShort(t);b.addEventListener('click',function(){es.selectedIndex=i;es.dispatchEvent(new Event('change',{bubbles:true}))});ch.appendChild(b)});
   document.getElementById('iswimbox').style.display=g.sw?'':'none';
   document.getElementById('iagil').parentElement.style.display=(g.noAg)?'none':'';
   document.getElementById('iet').parentElement.style.display=(g.pts||g.id==='m45')?'none':'';
   document.getElementById('iagef').hidden=(g.id!=='m45');
   const gd=document.getElementById('igrpdesc');while(gd.firstChild)gd.removeChild(gd.firstChild);const gb=document.createElement('b');gb.textContent=g.n;gd.appendChild(gb);gd.appendChild(document.createElement('br'));gd.appendChild(document.createTextNode(g.d));
 }
-function ingGroupChange(){ingFillEt();document.querySelector('.ing-all').open=(ingG().id==='m45');ingCalc()}
+function ingGroupChange(){ingFillEt();document.querySelector('.ing-all').open=(ingMode==='pi');ingCalc()}
 function ing45Edad(){const v=parseInt(document.getElementById('iage').value,10);return isFinite(v)?v:NaN}
 function ing45Aviso(txt){
   const box=document.getElementById('iout');while(box.firstChild)box.removeChild(box.firstChild);
-  const d=document.createElement('div');d.className='note ing-aviso';d.setAttribute('role','status');d.textContent=txt;box.appendChild(d);
+  const d=document.createElement('div');d.className='note ing-aviso';d.setAttribute('role','status');d.textContent=txt;
+  if(!isNaN(ing45Edad())){d.appendChild(document.createElement('br'));const b=document.createElement('button');b.type='button';b.className='ing-link';b.textContent='Ver las marcas de mi escala →';b.addEventListener('click',function(){ingSetMode('acad')});d.appendChild(b)}
+  box.appendChild(d);
   const all=document.getElementById('iall');while(all.firstChild)all.removeChild(all.firstChild);
   const out=document.getElementById('iresult');while(out.firstChild)out.removeChild(out.firstChild);
 }
@@ -692,7 +724,7 @@ function ingCalc(){
   if(g.pts){ingPtsTable(s);const b=document.getElementById('iall');while(b.firstChild)b.removeChild(b.firstChild);document.querySelector('.ing-all').style.display='none';ingCheck();return}
   document.querySelector('.ing-all').style.display='';
   const i=g.id==='m45'?0:(+document.getElementById('iet').value||0);
-  if(g.id==='m45'){const ed=ing45Edad();if(!(ed>=45)){ing45Aviso(isNaN(ed)?'Introduce la edad (o el año de nacimiento).':'Con menos de 45 años no se usa esta tabla: se aplican las marcas de tu escala. Elige tu escala o cuerpo arriba.');return}}
+  if(g.id==='m45'){const ed=ing45Edad();if(!(ed>=45)){ing45Aviso(isNaN(ed)?'Introduce la edad (o el año de nacimiento).':'Con menos de 45 años no se usa esta tabla: se aplican las marcas de tu escala.');return}}
   const m=ingMarks(g,s,i);
   const lbl=g.et[i];
   const defs=[['Flexo-extensiones',m.push+' repeticiones o más',null],['Plancha isométrica',fmtSw(m.plank)+' o más',null],['Carrera 2.000 m',fmtSec(m.run)+' o menos',null]];
@@ -724,9 +756,10 @@ function ingCheck(){
   if(m.swim!==null)T.push(['Soltura acuática',pS,v=>v<=m.swim,fmtSw(m.swim)]);
   const given=T.filter(t=>t[1]!==null);
   if(!given.length)return;
-  const tb=document.createElement('table');const hr=tb.insertRow();['Prueba','Tu marca','Resultado'].forEach(x=>{const th=document.createElement('th');th.textContent=x;hr.appendChild(th)});
+  const tb=document.createElement('table');const hr=tb.insertRow();['Prueba','Tu marca','Exigido','Resultado'].forEach(x=>{const th=document.createElement('th');th.textContent=x;hr.appendChild(th)});
   let allOk=true;
-  given.forEach(t=>{const ok=t[2](t[1]);if(!ok)allOk=false;const tr=tb.insertRow();tr.insertCell().textContent=t[0];tr.insertCell().textContent=(t[0]==='Agilidad'?String(t[1]).replace('.',','):(t[0]==='Flexo-extensiones'?String(t[1]):fmtSec(t[1])));const c=tr.insertCell();c.textContent=ok?'✔ Cumple':'✘ No llega';c.className=ok?'ing-ok':'ing-no'});
+  const falta=(n,v)=>{if(n==='Flexo-extensiones')return (m.push-v)+' rep.';if(n==='Plancha')return fmtSw(Math.round(m.plank-v));if(n==='Carrera 2.000 m')return fmtSw(Math.round(v-m.run));if(n==='Agilidad')return (v-m.agil).toFixed(1).replace('.',',')+' s';return fmtSw(Math.round(v-m.swim))};
+  given.forEach(t=>{const ok=t[2](t[1]);if(!ok)allOk=false;const tr=tb.insertRow();tr.insertCell().textContent=t[0];tr.insertCell().textContent=(t[0]==='Agilidad'?String(t[1]).replace('.',','):(t[0]==='Flexo-extensiones'?String(t[1]):fmtSec(t[1])));tr.insertCell().textContent=t[3];const c=tr.insertCell();c.textContent=ok?'✔ Cumple':'✘ Te falta '+falta(t[0],t[1]);c.className=ok?'ing-ok':'ing-no'});
   out.appendChild(tb);
   const st=document.createElement('div');st.className='status '+(given.length===T.length?(allOk?'':'no'):'');
   if(given.length===T.length){st.textContent=allOk?'APTO · '+g.et[i]:'NO APTO · '+g.et[i];if(!allOk)st.classList.add('no')}
@@ -848,7 +881,19 @@ function ingPtsResult(out,k,pP,pPl,pR,pA){
   });
 })();
 
-(function(){var e=document.getElementById('iage');if(e){e.addEventListener('input',function(){ingCalc()});e.addEventListener('change',function(){ingCalc()})}})();
+(function(){var e=document.getElementById('iage');if(e){e.addEventListener('input',function(){ingCalc()})}})();
+
+(function(){
+  var bs=document.querySelectorAll('.ing-mode');
+  bs.forEach(function(b,i){
+    b.addEventListener('click',function(){ingSetMode(b.getAttribute('data-mode'))});
+    b.addEventListener('keydown',function(e){
+      var d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:(e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0);
+      if(!d)return;e.preventDefault();var n=bs[(i+d+bs.length)%bs.length];ingSetMode(n.getAttribute('data-mode'));n.focus();
+    });
+  });
+  ingSetMode('acad');
+})();
 
 /* ===== Eventos (antes en atributos HTML; ahora sin scripts en línea) ===== */
 (function(){

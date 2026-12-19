@@ -632,3 +632,32 @@ html.simple.nevado .brand h1 .brand-title{height:91px!important}
 .brand>div:last-child{width:100%}
 .brand h1{width:100%}
 .pop-fiesta-sub{margin-bottom:6px!important}.pop-fiesta{padding-bottom:20px}
+
+/* ===== INGRESO: modos, etapas en fichas, avisos ===== */
+.ing-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 8px}
+.ing-mode{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;padding:11px 12px;min-height:58px;border:1px solid var(--line2);border-radius:11px;background:var(--panel);color:var(--text);cursor:pointer;font-family:var(--mono)}
+.ing-mode b{font-size:.78rem;letter-spacing:.5px;text-transform:uppercase;line-height:1.15}
+.ing-mode span{font-size:.66rem;opacity:.7;line-height:1.2}
+.ing-mode:hover{border-color:#a8a265}
+.ing-mode.active{background:linear-gradient(135deg,#b9b374,#6f7c37);border-color:#d8d29c;color:#12140a;box-shadow:0 4px 14px rgba(168,162,101,.18)}
+.ing-mode.active span{opacity:.8}
+html[data-theme="light"] .ing-mode{background:#ecece0}
+html[data-theme="light"] .ing-mode.active{border-color:#5e6a2e;color:#12140a}
+.ing-modedesc{margin:2px 0 14px;font-size:.8rem;line-height:1.5;color:var(--muted)}
+.ing-link{display:inline-block;margin-top:6px;padding:6px 0;border:0;background:none;color:var(--gold2);font:700 .78rem var(--mono);letter-spacing:.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+html[data-theme="light"] .ing-link{color:#4d5826}
+.ing-stage{margin:12px 0 4px}
+.ietchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.chip{padding:9px 13px;min-height:40px;border:1px solid var(--line2);border-radius:999px;background:var(--panel);color:var(--text);font:700 .74rem var(--mono);letter-spacing:.4px;cursor:pointer}
+.chip:hover{border-color:#a8a265}
+.chip.active{background:linear-gradient(135deg,#b9b374,#6f7c37);border-color:#d8d29c;color:#12140a}
+html[data-theme="light"] .chip{background:#ecece0}
+html[data-theme="light"] .chip.active{border-color:#5e6a2e;color:#12140a}
+.ing-info{margin:10px 0 2px}.ing-info summary{cursor:pointer;font-size:.8rem;color:var(--muted)}
+.ing-info .small{margin-top:8px}
+.ing-aviso .ing-link{margin-top:8px}
+@media(max-width:560px){.ing-mode span{display:none}.ing-mode{min-height:52px;padding:9px 8px}.ing-mode b{font-size:.68rem}}
+/* botón sol/luna: centrado en vertical, a la derecha del título */
+.theme-btn,html.nevado .theme-btn{top:50%!important;transform:translateY(-50%)}
+html.nevado .theme-btn{top:calc(50% + 12px)!important}
+.theme-btn:active{transform:translateY(-50%) scale(.94)!important}
