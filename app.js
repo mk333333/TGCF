@@ -1011,12 +1011,13 @@ function ingPtsResult(out,k,pP,pPl,pR,pA){
     });
   })();
   /* capas de nieve sobre la cabecera, las pestañas y cada tarjeta */
+  var nvN=0;
   function capas(){
     var els=document.querySelectorAll('.app-header,.card');
     for(var i=0;i<els.length;i++){
       var e=els[i];
       if(e.querySelector(':scope>.nieve-cap'))continue;
-      var c=document.createElement('div');c.className='nieve-cap';c.setAttribute('aria-hidden','true');
+      var c=document.createElement('div');c.className='nieve-cap nv'+(e.classList.contains('app-header')?0:1+(nvN++%5));c.setAttribute('aria-hidden','true');
       e.appendChild(c);
     }
   }
