@@ -559,3 +559,17 @@ html.nevado .app-header{padding-top:44px}
 @media(prefers-reduced-motion:reduce){.nieve-lienzo{display:none}}
 html.nevado .theme-btn{top:34px}
 @media(max-width:650px){html.nevado .theme-btn{top:30px}}
+
+
+/* ===== Título con tipografía de rótulo militar (estarcido) ===== */
+@font-face{font-family:"TGCF Rotulo";src:url(fonts/rotulo.woff2?v=1) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+.brand h1 .brand-title{height:auto!important;width:auto;display:block;font-family:"TGCF Rotulo",Impact,"Arial Black",sans-serif;font-weight:400;font-size:4.4rem;line-height:1;letter-spacing:.07em;text-transform:none}
+@media(max-width:650px){.brand h1 .brand-title{font-size:3rem}}
+html.simple .brand h1 .brand-title{font-size:3rem!important}
+@media(max-width:380px){.brand h1 .brand-title,html.simple .brand h1 .brand-title{font-size:2.5rem!important}}
+
+/* cronómetro: más grande y brillante para que se distinga al parpadear */
+.tap-run td:first-child:after{content:" ⏱";opacity:1!important;font-size:1.35em;vertical-align:-.12em;margin-left:.2em;text-shadow:0 0 0 #f6f1cb,0 0 9px rgba(246,241,203,.95),0 0 18px rgba(216,210,156,.7)!important}
+html[data-theme="light"] .tap-run td:first-child:after{text-shadow:0 0 0 #2b3213,0 0 7px rgba(43,50,19,.6)!important}
+@keyframes parpadeo{0%,49%{opacity:1;transform:scale(1.12)}50%,100%{opacity:.08;transform:scale(.9)}}
+.tap-run td:first-child:after{display:inline-block}

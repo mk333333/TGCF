@@ -885,13 +885,17 @@ function ingPtsResult(out,k,pP,pPl,pR,pA){
   loop();document.addEventListener('visibilitychange',tick);
 })();
 
-/* ===== Nieve navideña: hasta el 6 de enero de 2027 incluido (hora de Madrid) ===== */
+/* ===== Nieve navideña =====
+   Se activa sola CADA AÑO desde el 15 de diciembre hasta el 6 de enero, ambos días incluidos
+   (según la hora de Madrid). Fuera de esas fechas no se carga nada.
+   Para probarla en cualquier fecha: añadir ?nieve=1 al final de la dirección. */
 (function(){
-  var DESDE='2026-12-01',HASTA='2027-01-06';
+  var INICIO='12-15',FIN='01-06'; /* MM-DD, los dos incluidos */
   function hoy(){try{return new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'})}catch(e){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}}
+  function enFechas(md){return md>=INICIO||md<=FIN} /* el periodo cruza el fin de año: 15-dic..31-dic o 01-ene..06-ene */
   var forzar=/[?&]nieve=1\b/.test(location.search);
   var h=hoy();
-  if(!forzar&&(h<DESDE||h>HASTA))return;
+  if(!forzar&&!enFechas(h.slice(5)))return;
   var root=document.documentElement;root.classList.add('nevado');
   /* capas de nieve sobre la cabecera, las pestañas y cada tarjeta */
   function capas(){
