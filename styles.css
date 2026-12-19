@@ -550,7 +550,7 @@ html.nevado .card{padding-top:44px}
 html.nevado .nieve-cap{display:block;position:absolute;left:0;right:0;top:0;height:46px;z-index:4;pointer-events:none;filter:drop-shadow(0 2px 1px rgba(70,120,175,.55)) drop-shadow(0 0 1px rgba(70,120,175,.6))}
 html.nevado .nieve-cap:before{content:"";position:absolute;inset:0;
  background:radial-gradient(ellipse 60px 9px at 22% 7px,rgba(255,255,255,1),transparent 70%),radial-gradient(ellipse 80px 8px at 71% 6px,#fff,transparent 70%),linear-gradient(180deg,#ffffff 0,#f1f9ff 30%,#d9eefc 62%,#b7d8f1 100%);
- -webkit-mask:url(icons/nieve-borde-0.svg?v=8) 0 0/auto 46px no-repeat;mask:url(icons/nieve-borde-0.svg?v=8) 0 0/auto 46px no-repeat}
+ -webkit-mask:url(icons/nieve-borde-0.svg?v=9) 0 0/auto 46px no-repeat;mask:url(icons/nieve-borde-0.svg?v=9) 0 0/auto 46px no-repeat}
 html.nevado .nieve-cap:after{content:"";position:absolute;left:0;right:0;top:0;height:46px;
  background:radial-gradient(circle 15px at 12px 22px,#f4fbff 14px,transparent 15px),radial-gradient(circle 20px at 18px 12px,#fff 19px,transparent 20px),radial-gradient(circle 14px at calc(100% - 12px) 24px,#f4fbff 13px,transparent 14px),radial-gradient(circle 20px at calc(100% - 18px) 12px,#fff 19px,transparent 20px),radial-gradient(circle 9px at 36px 38px,#e6f4ff 8px,transparent 9px),radial-gradient(circle 8px at calc(100% - 34px) 40px,#e6f4ff 7px,transparent 8px)}
 html[data-theme="light"].nevado .nieve-cap{filter:drop-shadow(0 2px 1px rgba(60,115,175,.7)) drop-shadow(0 0 1px rgba(60,115,175,.8))}
