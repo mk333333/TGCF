@@ -2,11 +2,11 @@
    Estrategia: red primero y copia local como respaldo (así se ven las actualizaciones
    en cuanto hay conexión y la app sigue funcionando sin ella).
    Si cambias algún archivo, sube también este y aumenta VERSION. */
-const VERSION = 'tgcf-v75';
+const VERSION = 'tgcf-v76';
 const ARCHIVOS = [
   './',
   'index.html',
-  'styles.css?v=74',
+  'styles.css?v=75',
   'boot.js?v=20',
   'app.js?v=52',
   'manifest.webmanifest',
@@ -15,12 +15,12 @@ const ARCHIVOS = [
   'icons/icon-maskable-512.png',
   'icons/apple-touch-icon.png?v=7',
   'icons/favicon-32.png?v=7',
-  'icons/nieve-borde-0.svg?v=2',
-  'icons/nieve-borde-1.svg?v=2',
-  'icons/nieve-borde-2.svg?v=2',
-  'icons/nieve-borde-3.svg?v=2',
-  'icons/nieve-borde-4.svg?v=2',
-  'icons/nieve-borde-5.svg?v=2',
+  'icons/nieve-borde-0.svg?v=3',
+  'icons/nieve-borde-1.svg?v=3',
+  'icons/nieve-borde-2.svg?v=3',
+  'icons/nieve-borde-3.svg?v=3',
+  'icons/nieve-borde-4.svg?v=3',
+  'icons/nieve-borde-5.svg?v=3',
   'icons/titulo.webp?v=2',
   'icons/titulo-navidad.webp?v=2',
   'icons/logo-navidad-264.webp?v=2',
