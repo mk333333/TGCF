@@ -716,3 +716,9 @@ html[data-theme="light"] .ing-no{background:rgba(200,50,60,.1);color:#a5222c;bor
  #iresult td:last-child{font-size:.7rem;padding-left:6px}
  #iresult td,#iresult th{padding-left:6px;padding-right:5px}
 }
+
+.ing-sub{margin:18px 0 6px;font:800 .72rem var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--gold2)}
+html[data-theme="light"] .ing-sub{color:#4d5826}
+.ing-min1{margin-top:0}
+.ing-min1 td:not(:first-child){font-weight:700;white-space:nowrap}
+@media(max-width:560px){.ing-min1 td,.ing-min1 th{padding-left:7px;padding-right:6px;font-size:.74rem}.ing-min1 td:not(:first-child){white-space:normal}}
