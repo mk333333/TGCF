@@ -575,3 +575,9 @@ html[data-theme="light"] .tap-run td:first-child:after{text-shadow:0 0 0 #2b3213
 .tap-run td:first-child:after{display:inline-block}
 .field[hidden]{display:none!important}
 .ing-aviso{margin:12px 0;padding:11px 13px;border:1px dashed var(--line2);border-radius:10px;font-size:.8rem}
+
+/* título navideño (más alto que el normal) */
+html.nevado .brand h1 .brand-title{height:96px!important}
+@media(max-width:650px){html.nevado .brand h1 .brand-title{height:62px!important}}
+html.simple.nevado .brand h1 .brand-title{height:62px!important}
+@media(max-width:380px){html.nevado .brand h1 .brand-title,html.simple.nevado .brand h1 .brand-title{height:54px!important}}

@@ -912,6 +912,16 @@ function ingPtsResult(out,k,pP,pPl,pR,pA){
   var h=hoy();
   if(!forzar&&!enFechas(h.slice(5)))return;
   var root=document.documentElement;root.classList.add('nevado');
+  /* versión navideña del logo, del título de la cabecera y de los iconos de la pestaña */
+  (function(){
+    var lg=document.querySelector('.brand-mark img');if(lg)lg.src='icons/logo-navidad-264.webp?v=2';
+    var tt=document.querySelector('.brand-title');if(tt){tt.src='icons/titulo-navidad.webp?v=2';tt.width=420;tt.height=203}
+    var ls=document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]');
+    for(var i=0;i<ls.length;i++){var l=ls[i],sz=l.getAttribute('sizes');
+      if(l.rel==='apple-touch-icon')l.href='icons/navidad-180.png?v=1';
+      else if(sz==='192x192')l.href='icons/navidad-192.png?v=1';
+      else l.href='icons/navidad-32.png?v=1'}
+  })();
   /* capas de nieve sobre la cabecera, las pestañas y cada tarjeta */
   function capas(){
     var els=document.querySelectorAll('.app-header,.card');

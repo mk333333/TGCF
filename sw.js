@@ -2,13 +2,13 @@
    Estrategia: red primero y copia local como respaldo (así se ven las actualizaciones
    en cuanto hay conexión y la app sigue funcionando sin ella).
    Si cambias algún archivo, sube también este y aumenta VERSION. */
-const VERSION = 'tgcf-v55';
+const VERSION = 'tgcf-v57';
 const ARCHIVOS = [
   './',
   'index.html',
-  'styles.css?v=56',
+  'styles.css?v=57',
   'boot.js?v=20',
-  'app.js?v=37',
+  'app.js?v=39',
   'manifest.webmanifest',
   'icons/icon-192.png',
   'icons/icon-512.png',
@@ -16,8 +16,13 @@ const ARCHIVOS = [
   'icons/apple-touch-icon.png?v=7',
   'icons/favicon-32.png?v=7',
   'icons/nieve-borde.svg?v=1',
-  'icons/titulo.webp?v=1',
-  'icons/logo-264.webp?v=7',
+  'icons/titulo.webp?v=2',
+  'icons/titulo-navidad.webp?v=2',
+  'icons/logo-navidad-264.webp?v=2',
+  'icons/navidad-32.png?v=1',
+  'icons/navidad-192.png?v=1',
+  'icons/navidad-180.png?v=1',
+  'icons/logo-264.webp?v=8',
   
 ];
 
@@ -37,6 +42,11 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  var u=new URL(req.url);
+  if(/\/(icons|fonts)\//.test(u.pathname)&&u.search.indexOf('v=')>-1){
+    e.respondWith(caches.match(req).then(function(r){return r||fetch(req).then(function(res){if(res&&res.ok&&res.type==='basic'){var c2=res.clone();caches.open(VERSION).then(function(c){c.put(req,c2)})}return res})}));
+    return;
+  }
   e.respondWith(
     fetch(req,{cache:'no-cache'}).then(function (res) {
       if (res && res.ok && res.type === 'basic') {
