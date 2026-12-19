@@ -12,4 +12,4 @@ Aplicación estática sin servidor, sin cuentas, sin cookies y sin envío de dat
 ## Límites conocidos
 GitHub Pages no permite configurar cabeceras HTTP (HSTS, X-Frame-Options, Permissions-Policy, COOP). Las equivalentes posibles se aplican desde la propia página.
 
-Para avisar de un fallo: contacto@invalid
+Para avisar de un fallo, abre un «issue» en el repositorio de GitHub.
