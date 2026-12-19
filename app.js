@@ -460,7 +460,11 @@ function show(id,b){['min','sim','ing'].forEach(function(k){document.getElementB
     sage:{t:'int',min:17,max:65,def:41},mage:{t:'int',min:17,max:65,def:41},
     push:{t:'int',min:0,max:73,def:30},
     plank:{t:'time',min:0,max:315,def:150},run:{t:'time',min:386,max:1014,def:660},
-    agil:{t:'dec',min:11.6,max:19,def:15}
+    agil:{t:'dec',min:11.6,max:19,def:15},
+    /* pestaña INGRESO */
+    ipush:{t:'int',min:0,max:99,def:20},iplank:{t:'time',min:0,max:360,def:60},
+    irun:{t:'time',min:300,max:1200,def:600},iagil:{t:'dec',min:11.6,max:20,def:15},
+    iswim:{t:'time',min:30,max:180,def:60}
   };
   const HOLD=260,PX=12,CANCEL=9;
   const clamp=(v,c)=>Math.min(c.max,Math.max(c.min,v));
@@ -537,7 +541,7 @@ function show(id,b){['min','sim','ing'].forEach(function(k){document.getElementB
   });
 
   /* Flechas ▲▼ en las cuatro marcas (se suman al toque y arrastre y al teclado) */
-  ['push','plank','run','agil'].forEach(function(id){
+  ['push','plank','run','agil','ipush','iplank','irun','iagil','iswim'].forEach(function(id){
     const el=document.getElementById(id),c=CFG[id];
     if(!el||el.closest('.stepwrap'))return;
     const w=document.createElement('div');w.className='stepwrap';
@@ -690,7 +694,7 @@ function ingFillEt(){
   const ch=document.getElementById('ietchips');while(ch.firstChild)ch.removeChild(ch.firstChild);
   (g.et||[]).forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.className='chip'+(i===es.selectedIndex?' active':'');b.setAttribute('role','radio');b.setAttribute('aria-checked',i===es.selectedIndex?'true':'false');b.textContent=etShort(t);b.addEventListener('click',function(){es.selectedIndex=i;es.dispatchEvent(new Event('change',{bubbles:true}))});ch.appendChild(b)});
   document.getElementById('iswimbox').style.display=g.sw?'':'none';
-  document.getElementById('iagil').parentElement.style.display=(g.noAg)?'none':'';
+  document.getElementById('iagil').closest('.ing-tests>div').style.display=(g.noAg)?'none':'';
   document.getElementById('iet').parentElement.style.display=(g.pts||g.id==='m45')?'none':'';
   document.getElementById('iagef').hidden=(g.id!=='m45');
   const gd=document.getElementById('igrpdesc');while(gd.firstChild)gd.removeChild(gd.firstChild);const gb=document.createElement('b');gb.textContent=g.n;gd.appendChild(gb);gd.appendChild(document.createElement('br'));gd.appendChild(document.createTextNode(g.d));
