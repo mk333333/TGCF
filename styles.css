@@ -736,11 +736,11 @@ html[data-theme="dark"] .theme-btn{color:transparent!important;text-shadow:0 0 0
 
 /* cada capa de nieve usa su propio contorno continuo (sin repetir) */
 html.nevado .nieve-cap:after{display:none}
-html.nevado .nieve-cap.nv1:before{-webkit-mask-image:url(icons/nieve-borde-1.svg?v=3);mask-image:url(icons/nieve-borde-1.svg?v=3)}
-html.nevado .nieve-cap.nv2:before{-webkit-mask-image:url(icons/nieve-borde-2.svg?v=3);mask-image:url(icons/nieve-borde-2.svg?v=3)}
-html.nevado .nieve-cap.nv3:before{-webkit-mask-image:url(icons/nieve-borde-3.svg?v=3);mask-image:url(icons/nieve-borde-3.svg?v=3)}
-html.nevado .nieve-cap.nv4:before{-webkit-mask-image:url(icons/nieve-borde-4.svg?v=3);mask-image:url(icons/nieve-borde-4.svg?v=3)}
-html.nevado .nieve-cap.nv5:before{-webkit-mask-image:url(icons/nieve-borde-5.svg?v=3);mask-image:url(icons/nieve-borde-5.svg?v=3)}
+html.nevado .nieve-cap.nv1:before{-webkit-mask-image:url(icons/nieve-borde-1.svg?v=7);mask-image:url(icons/nieve-borde-1.svg?v=7)}
+html.nevado .nieve-cap.nv2:before{-webkit-mask-image:url(icons/nieve-borde-2.svg?v=7);mask-image:url(icons/nieve-borde-2.svg?v=7)}
+html.nevado .nieve-cap.nv3:before{-webkit-mask-image:url(icons/nieve-borde-3.svg?v=7);mask-image:url(icons/nieve-borde-3.svg?v=7)}
+html.nevado .nieve-cap.nv4:before{-webkit-mask-image:url(icons/nieve-borde-4.svg?v=7);mask-image:url(icons/nieve-borde-4.svg?v=7)}
+html.nevado .nieve-cap.nv5:before{-webkit-mask-image:url(icons/nieve-borde-5.svg?v=7);mask-image:url(icons/nieve-borde-5.svg?v=7)}
 /* icono y título un 15 % más grandes */
 .brand-mark{width:152px!important;height:152px!important}
 .brand h1 .brand-title{height:154px!important;max-width:calc(100% - 366px)}
