@@ -577,7 +577,7 @@ function show(id,b){['min','sim','ing'].forEach(function(k){document.getElementB
 function setTheme(t,save){
   t=t==='light'?'light':'dark';
   document.documentElement.setAttribute('data-theme',t);
-  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.setAttribute('content',t==='light'?'#f2f5ef':'#070a09');
+  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.setAttribute('content',t==='light'?'#f2f5ef':'#0b0e08');
   const b=document.getElementById('themeBtn');
   if(b){
     b.textContent=t==='light'?'☀️':'🌙';                       /* muestra solo el emoji del modo actual */
