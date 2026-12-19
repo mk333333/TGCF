@@ -722,3 +722,6 @@ html[data-theme="light"] .ing-sub{color:#4d5826}
 .ing-min1{margin-top:0}
 .ing-min1 td:not(:first-child){font-weight:700;white-space:nowrap}
 @media(max-width:560px){.ing-min1 td,.ing-min1 th{padding-left:7px;padding-right:6px;font-size:.74rem}.ing-min1 td:not(:first-child){white-space:normal}}
+
+.ing-mode .sub-perm{display:block!important;font-size:.6rem;letter-spacing:.2px;opacity:.75;text-transform:none}
+@media(max-width:560px){.ing-mode .sub-perm{font-size:.54rem}}
