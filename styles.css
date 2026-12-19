@@ -426,7 +426,7 @@ html.simple .tests input{padding-left:10px}
 html.simple .stepbtns{width:38px}html.simple .stepwrap input{padding-right:46px!important}
 
 .noscript-msg{padding:20px;font-family:sans-serif}.oculto{display:none}.pts-unit{font-size:.65rem;color:#68766d}
-.brand-mark img{width:100%;height:100%;display:block;border-radius:50%}
+.brand-mark img{width:100%;height:100%;display:block;border-radius:22%}
 .card:before{animation:flow 5s ease-in-out infinite alternate!important}
 @keyframes vaiven{from{background-position:0 0,0 0}to{background-position:0 0,100% 0}}
 .card:before{background:linear-gradient(90deg,transparent,#8dffbf 50%,transparent) no-repeat,linear-gradient(90deg,rgba(47,191,110,.25),rgba(47,191,110,.25))!important;background-size:35% 100%,100% 100%!important;animation:vaiven 2.6s ease-in-out infinite alternate!important}
@@ -500,3 +500,12 @@ html[data-theme="light"] .pop-row b{color:#0d4a28}
 @keyframes popfade{from{opacity:0}to{opacity:1}}
 @keyframes poppop{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.pop-ov,.pop-box{animation:none}}
+
+/* ===== Año de nacimiento en lugar de edad ===== */
+.ymode{margin-top:8px;padding:6px 2px;background:none;border:0;border-bottom:1px dashed currentColor;color:#4be38c;font:700 .72rem var(--mono);letter-spacing:1px;text-transform:uppercase;cursor:pointer;min-height:36px;-webkit-tap-highlight-color:transparent}
+.ymode:hover{filter:brightness(1.25)}.ymode:focus-visible{outline:2px solid #4be38c;outline-offset:2px}
+html[data-theme="light"] .ymode{color:#1b7a47}
+.yinfo{margin-top:6px;font:700 .8rem var(--mono);letter-spacing:.5px;color:#8dffc4}
+html[data-theme="light"] .yinfo{color:#136b3c}.yinfo.bad{color:#ff6b5e}
+.field.ymode-on .err{display:none!important}
+.field.ymode-on input.bad{border-color:var(--red)!important}

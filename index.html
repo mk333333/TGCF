@@ -8,15 +8,16 @@
 <meta name="description" content="Calculadora de pruebas físicas TGCF: mínimos, simulación e ingreso/academias según los Anexos II y III de la Orden DEF/15/2026.">
 <meta name="theme-color" content="#070a09">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="icons/favicon.svg?v=5">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=5">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=5">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TGCF">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>TGCF // Sistema de evaluación física</title><link rel="stylesheet" href="styles.css?v=40"></head><body><noscript><p class="noscript-msg">Esta calculadora necesita JavaScript activado.</p></noscript><div class="app">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>TGCF // Sistema de evaluación física</title><link rel="stylesheet" href="styles.css?v=41"></head><body><noscript><p class="noscript-msg">Esta calculadora necesita JavaScript activado.</p></noscript><div class="app">
 <header class="app-header">
  <button type="button" id="themeBtn" class="theme-btn" aria-label="Cambiar a modo claro" title="Cambiar a modo claro">🌙</button>
- <div class="brand"><div class="brand-mark"><img src="icons/logo-264.webp?v=4" alt="TGCF" width="264" height="264" decoding="async" fetchpriority="high"></div><div><h1><svg class="brand-title" viewBox="0 0 206 60" aria-label="TGCF" fill="currentColor"><polygon points="0,0 44,0 44,12 0,12"/><polygon points="16,16 28,16 28,60 16,60"/><polygon points="54,10 64,0 98,0 98,12 66,12 66,28 54,28"/><polygon points="54,32 66,32 66,48 86,48 86,38 98,38 98,50 88,60 64,60 54,50"/><polygon points="76,26 98,26 98,38 76,38"/><polygon points="108,10 118,0 152,0 152,12 120,12 120,28 108,28"/><polygon points="108,32 120,32 120,48 152,48 152,60 118,60 108,50"/><polygon points="162,0 174,0 174,60 162,60"/><polygon points="178,0 206,0 206,12 178,12"/><polygon points="178,26 200,26 200,38 178,38"/></svg></h1><div class="brand-sub">Calculadora de TGCF</div></div></div>
+ <div class="brand"><div class="brand-mark"><img src="icons/logo-264.webp?v=5" alt="TGCF" width="264" height="264" decoding="async" fetchpriority="high"></div><div><h1><svg class="brand-title" viewBox="0 0 206 60" aria-label="TGCF" fill="currentColor"><polygon points="0,0 44,0 44,12 0,12"/><polygon points="16,16 28,16 28,60 16,60"/><polygon points="54,10 64,0 98,0 98,12 66,12 66,28 54,28"/><polygon points="54,32 66,32 66,48 86,48 86,38 98,38 98,50 88,60 64,60 54,50"/><polygon points="76,26 98,26 98,38 76,38"/><polygon points="108,10 118,0 152,0 152,12 120,12 120,28 108,28"/><polygon points="108,32 120,32 120,48 152,48 152,60 118,60 108,50"/><polygon points="162,0 174,0 174,60 162,60"/><polygon points="178,0 206,0 206,12 178,12"/><polygon points="178,26 200,26 200,38 178,38"/></svg></h1><div class="brand-sub">Calculadora de TGCF</div></div></div>
  <div class="header-meta"><div class="reloj" id="reloj"></div></div>
 </header>
 <div class="note"><b>BASE NORMATIVA</b> · Anexos II y III de la Orden DEF/15/2026 · Marcas del baremo sin interpolación.</div>
@@ -25,14 +26,14 @@
 <div id="min" class="card" role="tabpanel" aria-labelledby="tab-min">
  <div class="section-head"><div><div class="section-kicker">Requisito de aptitud</div><h2 class="section-title">Mínimo operativo</h2><div class="section-desc">Selecciona sexo y edad para conocer la marca necesaria para alcanzar los 20 puntos.</div></div></div>
  <div class="hint-touch">☝ Con el dedo: mantén pulsado un número un instante y, sin soltar, desliza arriba o abajo para subirlo o bajarlo.</div>
- <div class="grid"><div class="field"><label for="mage">Edad (17–65)</label><input id="mage" autocomplete="off" type="number" inputmode="numeric" min="17" max="65" step="1" value="41"></div><div class="field"><label>Sexo</label><div class="seg" role="radiogroup" aria-label="Sexo"><input type="hidden" id="msex" value="M"><button id="h0" type="button" class="segbtn active" role="radio" aria-checked="true" data-v="M">Hombre</button><button id="h1" type="button" class="segbtn" role="radio" aria-checked="false" tabindex="-1" data-v="F">Mujer</button></div></div></div>
+ <div class="grid"><div class="field" id="magef"><label for="mage" id="magelbl">Edad (17–65)</label><input id="mage" autocomplete="off" type="number" inputmode="numeric" min="17" max="65" step="1" value="41"><input id="myear" class="oculto" autocomplete="off" type="text" inputmode="numeric" maxlength="4" autocapitalize="off" spellcheck="false" placeholder="1985" aria-label="Año de nacimiento"><div class="yinfo oculto" id="myinfo" aria-live="polite"></div><button type="button" class="ymode" id="mybtn" aria-pressed="false">Usar año de nacimiento</button></div><div class="field"><label>Sexo</label><div class="seg" role="radiogroup" aria-label="Sexo"><input type="hidden" id="msex" value="M"><button id="h0" type="button" class="segbtn active" role="radio" aria-checked="true" data-v="M">Hombre</button><button id="h1" type="button" class="segbtn" role="radio" aria-checked="false" tabindex="-1" data-v="F">Mujer</button></div></div></div>
  <div id="minout" aria-live="polite"></div>
 </div>
 
 <div id="sim" class="card oculto" role="tabpanel" aria-labelledby="tab-sim">
  <div class="section-head"><div><div class="section-kicker">Evaluación de rendimiento</div><h2 class="section-title">Simulación de prueba</h2><div class="section-desc">Introduce tus marcas. El sistema calcula los puntos, la nota, el perfil y la aptitud.</div></div></div>
  <div class="hint-touch">☝ Con el dedo: mantén pulsado un número un instante y, sin soltar, desliza arriba o abajo para subirlo o bajarlo.</div>
- <div class="grid"><div class="field"><label for="sage">Edad (17–65)</label><input id="sage" autocomplete="off" type="number" inputmode="numeric" min="17" max="65" step="1" value="41"></div><div class="field"><label>Sexo</label><div class="seg" role="radiogroup" aria-label="Sexo"><input type="hidden" id="ssex" value="M"><button id="h2" type="button" class="segbtn active" role="radio" aria-checked="true" data-v="M">Hombre</button><button id="h3" type="button" class="segbtn" role="radio" aria-checked="false" tabindex="-1" data-v="F">Mujer</button></div></div></div>
+ <div class="grid"><div class="field" id="sagef"><label for="sage" id="sagelbl">Edad (17–65)</label><input id="sage" autocomplete="off" type="number" inputmode="numeric" min="17" max="65" step="1" value="41"><input id="syear" class="oculto" autocomplete="off" type="text" inputmode="numeric" maxlength="4" autocapitalize="off" spellcheck="false" placeholder="1985" aria-label="Año de nacimiento"><div class="yinfo oculto" id="syinfo" aria-live="polite"></div><button type="button" class="ymode" id="sybtn" aria-pressed="false">Usar año de nacimiento</button></div><div class="field"><label>Sexo</label><div class="seg" role="radiogroup" aria-label="Sexo"><input type="hidden" id="ssex" value="M"><button id="h2" type="button" class="segbtn active" role="radio" aria-checked="true" data-v="M">Hombre</button><button id="h3" type="button" class="segbtn" role="radio" aria-checked="false" tabindex="-1" data-v="F">Mujer</button></div></div></div>
  <div class="tests">
   <div><label for="push">Fuerza · Flexiones</label><input id="push" maxlength="8" autocomplete="off" type="number" inputmode="numeric" min="0" max="500" step="1" value="30"></div>
   <div><label for="plank">Core · Plancha</label><input id="plank" maxlength="8" autocomplete="off" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="2:30" value="2:30"></div>
@@ -78,4 +79,4 @@
  <p>Herramienta orientativa basada en el Anexo II de la Orden DEF/15/2026 (BOE 21-01-2026). No es oficial ni vinculante: la calificación oficial la determina el órgano evaluador con la norma vigente. Pueden existir errores; el autor no se responsabiliza del uso de los resultados.</p>
 </details>
 </div>
-<script src="app.js?v=28" defer></script></body></html>
+<script src="app.js?v=30" defer></script></body></html>

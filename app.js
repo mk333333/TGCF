@@ -804,6 +804,48 @@ function ingPtsResult(out,k,pP,pPl,pR,pA){
   },{passive:false});
 })();
 
+
+/* ===== Año de nacimiento en lugar de la edad (MÍNIMO y SIMULACIÓN) =====
+   Edad = año de referencia − año de nacimiento (la que se cumple ese año). La orden se aplica desde 2027. */
+(function(){
+  var REF=Math.max(new Date().getFullYear(),2027),AMIN=17,AMAX=65;
+  var KEY='tgcf-ymode',on=false;
+  try{on=localStorage.getItem(KEY)==='1'}catch(_){}
+  var P=[{a:'mage',y:'myear',f:'magef',l:'magelbl',i:'myinfo',b:'mybtn'},{a:'sage',y:'syear',f:'sagef',l:'sagelbl',i:'syinfo',b:'sybtn'}];
+  function g(id){return document.getElementById(id)}
+  function fire(el){el.dispatchEvent(new Event('input',{bubbles:true}))}
+  function fromYear(p){
+    var ye=g(p.y),ae=g(p.a),inf=g(p.i),v=ye.value.trim(),bad=false,msg='';
+    if(/^\d{4}$/.test(v)){
+      var age=REF-parseInt(v,10);
+      if(age>=AMIN&&age<=AMAX){ae.value=String(age);msg='Edad en '+REF+': '+age+' años'}
+      else{bad=true;ae.value='';msg='Año válido: entre '+(REF-AMAX)+' y '+(REF-AMIN)}
+    }else{bad=true;ae.value='';msg=v===''?'Escribe tu año (4 cifras, de '+(REF-AMAX)+' a '+(REF-AMIN)+')':'Año de 4 cifras, entre '+(REF-AMAX)+' y '+(REF-AMIN)}
+    ye.classList.toggle('bad',bad);inf.classList.toggle('bad',bad);inf.textContent=msg;fire(ae);
+  }
+  function apply(p){
+    var ye=g(p.y),ae=g(p.a),f=g(p.f),lb=g(p.l),inf=g(p.i),b=g(p.b);
+    if(!ye||!ae)return;
+    f.classList.toggle('ymode-on',on);
+    ae.classList.toggle('oculto',on);ye.classList.toggle('oculto',!on);inf.classList.toggle('oculto',!on);
+    lb.textContent=on?'Año de nacimiento':'Edad (17–65)';
+    lb.setAttribute('for',on?p.y:p.a);
+    b.textContent=on?'Usar edad':'Usar año de nacimiento';b.setAttribute('aria-pressed',on?'true':'false');
+    if(on){var n=parseInt(ae.value,10);if(!ye.value&&isFinite(n)&&n>=AMIN&&n<=AMAX)ye.value=String(REF-n);fromYear(p)}
+    else{ye.classList.remove('bad');fire(ae)}
+  }
+  P.forEach(function(p){
+    var ye=g(p.y),b=g(p.b);if(!ye||!b)return;
+    ye.addEventListener('input',function(){ye.value=ye.value.replace(/\D/g,'').slice(0,4);fromYear(p)});
+    b.addEventListener('click',function(){
+      on=!on;try{localStorage.setItem(KEY,on?'1':'0')}catch(_){}
+      P.forEach(apply);
+      var t=g(on?p.y:p.a);if(t&&t.focus)t.focus({preventScroll:true});
+    });
+  });
+  if(on)P.forEach(apply);
+})();
+
 /* ===== Eventos (antes en atributos HTML; ahora sin scripts en línea) ===== */
 (function(){
   (function(){var el=document.getElementById('themeBtn');if(el)el.addEventListener('click',function(event){(function(){toggleTheme()}).call(el)})})();
