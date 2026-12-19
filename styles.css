@@ -610,3 +610,25 @@ html.simple.nevado .brand h1 .brand-title{height:76px!important}
 .pop-x{position:absolute;top:8px;right:8px;z-index:2;width:40px;height:40px;display:grid;place-items:center;padding:0;border:1px solid rgba(216,210,156,.55);border-radius:50%;background:rgba(0,0,0,.35);color:#f1f5e2;font:700 1.05rem/1 var(--mono);cursor:pointer}
 .pop-x:hover,.pop-x:focus-visible{background:rgba(216,210,156,.25);outline:none}
 .pop-fiesta{cursor:pointer}
+
+/* ===== Icono fijo a la izquierda; título centrado y 20 % más grande ===== */
+.brand{position:relative;min-height:84px}
+.brand-mark{position:absolute!important;left:0;top:50%;transform:translateY(-50%);margin:0}
+.brand h1 .brand-title{height:134px!important;object-fit:contain;max-width:calc(100% - 240px)}
+html.nevado .brand h1 .brand-title{height:163px!important}
+@media(max-width:650px){
+ .brand{min-height:70px}
+ .brand-mark{width:60px!important;height:60px!important}
+ .brand h1 .brand-title{height:70px!important;max-width:calc(100% - 140px)}
+ html.nevado .brand h1 .brand-title{height:94px!important}
+}
+html.simple .brand h1 .brand-title{height:70px!important;max-width:calc(100% - 140px)}
+html.simple.nevado .brand h1 .brand-title{height:91px!important}
+@media(max-width:380px){
+ .brand-mark,html.simple .brand-mark{width:52px!important;height:52px!important}
+ .brand h1 .brand-title,html.simple .brand h1 .brand-title{height:58px!important;max-width:calc(100% - 120px)}
+ html.nevado .brand h1 .brand-title,html.simple.nevado .brand h1 .brand-title{height:77px!important}
+}
+.brand>div:last-child{width:100%}
+.brand h1{width:100%}
+.pop-fiesta-sub{margin-bottom:6px!important}.pop-fiesta{padding-bottom:20px}
