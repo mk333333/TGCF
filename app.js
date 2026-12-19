@@ -808,6 +808,9 @@ function ingPtsResult(out,k,pP,pPl,pR,pA){
 /* ===== Edad y año de nacimiento a la vez (MÍNIMO y SIMULACIÓN) =====
    Escribir en uno rellena el otro. Edad = año de referencia − año de nacimiento. La orden se aplica desde 2027. */
 (function(){
+  /* Año de referencia para calcular la edad a partir del año de nacimiento:
+     el año actual, salvo ahora (2026), que se usa 2027 porque la Orden se aplica desde el 1-1-2027.
+     Desde 2027 en adelante usa siempre el año en curso. */
   var REF=Math.max(new Date().getFullYear(),2027),AMIN=17,AMAX=65,busy=false;
   var P=[{a:'mage',y:'myear',i:'myinfo'},{a:'sage',y:'syear',i:'syinfo'}];
   function g(id){return document.getElementById(id)}
