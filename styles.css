@@ -725,3 +725,8 @@ html[data-theme="light"] .ing-sub{color:#4d5826}
 
 .ing-mode .sub-perm{display:block!important;font-size:.6rem;letter-spacing:.2px;opacity:.75;text-transform:none}
 @media(max-width:560px){.ing-mode .sub-perm{font-size:.54rem}}
+.rango{margin-top:5px;font:600 .68rem var(--mono);letter-spacing:.3px;color:var(--muted);line-height:1.35}
+.rango.mal{color:#e0735f}
+.rango.ajust{color:var(--gold2)}
+html[data-theme="light"] .rango.ajust{color:#5e6a2e}
+html[data-theme="light"] .rango.mal{color:#b3422c}
