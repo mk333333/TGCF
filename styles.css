@@ -730,3 +730,6 @@ html[data-theme="light"] .ing-sub{color:#4d5826}
 .rango.ajust{color:var(--gold2)}
 html[data-theme="light"] .rango.ajust{color:#5e6a2e}
 html[data-theme="light"] .rango.mal{color:#b3422c}
+/* sol amarillo (modo claro) y luna gris (modo oscuro) */
+html[data-theme="light"] .theme-btn{color:transparent!important;text-shadow:0 0 0 #f5c400,0 0 8px rgba(245,196,0,.55)}
+html[data-theme="dark"] .theme-btn{color:transparent!important;text-shadow:0 0 0 #a7adb4}
