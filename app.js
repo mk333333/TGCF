@@ -788,7 +788,7 @@ function ingPtsTable(s){
   const m1=document.createElement('table');m1.className='ing-min1';const h1=m1.insertRow();
   ['Prueba','Hombres','Mujeres'].forEach(x=>{const th=document.createElement('th');th.textContent=x;h1.appendChild(th)});
   const f=(t,v)=>t==='push'?v+' repeticiones o más':(t==='plank'?fmtSec(v)+' o más':(t==='run'?fmtSec(v)+' o menos':v.toFixed(1).replace('.',',')+' s o menos'));
-  [['Flexiones','push'],['Plancha','plank'],['Carrera 2.000 m','run'],['Agilidad','agil']].forEach(r=>{const tr=m1.insertRow();tr.insertCell().textContent=r[0];tr.insertCell().textContent=f(r[1],PTL.H[r[1]][4]);tr.insertCell().textContent=f(r[1],PTL.M[r[1]][4])});
+  [['Flexiones','push'],['Plancha','plank'],['Carrera 2.000 m','run'],['Agilidad','agil']].forEach(r=>{const tr=m1.insertRow();tr.insertCell().textContent=r[0];const same=PTL.H[r[1]][4]===PTL.M[r[1]][4];tr.insertCell().textContent=f(r[1],PTL.H[r[1]][4]);tr.insertCell().textContent=same?'= igual (BOE)':f(r[1],PTL.M[r[1]][4])});
   box.appendChild(m1);
   const lab2=document.createElement('div');lab2.className='ing-sub';lab2.textContent='Tabla de puntos · '+(k==='M'?'mujeres':'hombres');box.appendChild(lab2);
   box.appendChild(w);
