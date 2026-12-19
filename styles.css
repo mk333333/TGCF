@@ -661,3 +661,4 @@ html[data-theme="light"] .chip.active{border-color:#5e6a2e;color:#12140a}
 .theme-btn,html.nevado .theme-btn{top:50%!important;transform:translateY(-50%)}
 html.nevado .theme-btn{top:calc(50% + 12px)!important}
 .theme-btn:active{transform:translateY(-50%) scale(.94)!important}
+.ing-mode{align-items:center;justify-content:center;text-align:center}
