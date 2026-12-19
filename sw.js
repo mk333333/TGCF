@@ -6,7 +6,7 @@ const VERSION = 'tgcf-v45';
 const ARCHIVOS = [
   './',
   'index.html',
-  'styles.css?v=44',
+  'styles.css?v=45',
   'boot.js?v=20',
   'app.js?v=31',
   'manifest.webmanifest',
