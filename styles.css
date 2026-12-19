@@ -607,3 +607,6 @@ html.simple.nevado .brand h1 .brand-title{height:76px!important}
 .pop-fiesta-sub{font-size:.85rem;opacity:.85;margin:4px 0 16px}
 .pop-box.pop-fiesta,html[data-theme="light"] .pop-box.pop-fiesta{background:linear-gradient(180deg,#1b1f12,#0c0e08)!important;color:#f1f5e2!important;border-color:#8a9650!important}
 .pop-fiesta .pop-kicker{color:#d8d29c!important}
+.pop-x{position:absolute;top:8px;right:8px;z-index:2;width:40px;height:40px;display:grid;place-items:center;padding:0;border:1px solid rgba(216,210,156,.55);border-radius:50%;background:rgba(0,0,0,.35);color:#f1f5e2;font:700 1.05rem/1 var(--mono);cursor:pointer}
+.pop-x:hover,.pop-x:focus-visible{background:rgba(216,210,156,.25);outline:none}
+.pop-fiesta{cursor:pointer}

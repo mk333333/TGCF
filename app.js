@@ -941,7 +941,10 @@ function ingPtsResult(out,k,pP,pPl,pR,pA){
       var t=el('h3','pop-fiesta-tit',tit);t.id='pop-fiesta-t';box.appendChild(t);
       box.appendChild(el('div','pop-note pop-fiesta-sub',sub));
       var b=el('button','pop-close','Gracias');b.type='button';b.addEventListener('click',cerrar);box.appendChild(b);
-      ov.appendChild(box);ov.addEventListener('click',function(e){if(e.target===ov)cerrar()});
+      var x=el('button','pop-x','✕');x.type='button';x.setAttribute('aria-label','Cerrar');box.appendChild(x);
+      var t1=Date.now();
+      function tocar(e){if(Date.now()-t1<350)return;cerrar()}
+      ov.appendChild(box);ov.addEventListener('click',tocar);
       document.body.appendChild(ov);root.classList.add('pop-open');document.addEventListener('keydown',tecla,true);b.focus({preventScroll:true});
     }
     document.addEventListener('click',function(e){
