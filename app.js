@@ -884,3 +884,63 @@ function ingPtsResult(out,k,pP,pPl,pR,pA){
   function loop(){tick();setTimeout(loop,60000-(Date.now()%60000)+30)}
   loop();document.addEventListener('visibilitychange',tick);
 })();
+
+/* ===== Nieve navideña: hasta el 6 de enero de 2027 incluido (hora de Madrid) ===== */
+(function(){
+  var DESDE='2026-12-01',HASTA='2027-01-06';
+  function hoy(){try{return new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Madrid'})}catch(e){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}}
+  var forzar=/[?&]nieve=1\b/.test(location.search);
+  var h=hoy();
+  if(!forzar&&(h<DESDE||h>HASTA))return;
+  var root=document.documentElement;root.classList.add('nevado');
+  /* capas de nieve sobre la cabecera, las pestañas y cada tarjeta */
+  function capas(){
+    var els=document.querySelectorAll('.app-header,.card');
+    for(var i=0;i<els.length;i++){
+      var e=els[i];
+      if(e.querySelector(':scope>.nieve-cap'))continue;
+      var c=document.createElement('div');c.className='nieve-cap';c.setAttribute('aria-hidden','true');
+      e.appendChild(c);
+    }
+  }
+  capas();
+  var mo=window.MutationObserver&&new MutationObserver(function(){capas()});
+  if(mo)mo.observe(document.body,{childList:true,subtree:true});
+  /* copos que caen */
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var cv=document.createElement('canvas');cv.className='nieve-lienzo';cv.setAttribute('aria-hidden','true');
+  document.body.appendChild(cv);
+  var cx=cv.getContext('2d');if(!cx)return;
+  var W=0,H=0,dpr=1,fl=[],raf=0,t0=0;
+  function medir(){
+    dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.round(Math.min(90,Math.max(28,W/14)));
+    while(fl.length<n)fl.push(nuevo(true));
+    if(fl.length>n)fl.length=n;
+  }
+  function nuevo(ini){
+    var r=1.2+Math.random()*3.2;
+    return{x:Math.random()*W,y:ini?Math.random()*H:-8,r:r,v:18+r*11+Math.random()*14,a:Math.random()*6.28,s:.4+Math.random()*1.1,d:6+Math.random()*16,o:.5+Math.random()*.5};
+  }
+  function pintar(t){
+    raf=requestAnimationFrame(pintar);
+    var dt=Math.min(.05,(t-t0)/1000||.016);t0=t;
+    cx.clearRect(0,0,W,H);
+    var claro=root.getAttribute('data-theme')==='light';
+    for(var i=0;i<fl.length;i++){
+      var f=fl[i];
+      f.y+=f.v*dt;f.a+=f.s*dt;f.x+=Math.sin(f.a)*f.d*dt;
+      if(f.y>H+8){fl[i]=f=nuevo(false);f.x=Math.random()*W}
+      cx.globalAlpha=f.o;cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.2832);
+      cx.fillStyle=claro?'#ffffff':'#eaf6ff';cx.fill();
+      if(claro){cx.lineWidth=.8;cx.strokeStyle='rgba(110,160,205,.75)';cx.stroke()}
+    }
+    cx.globalAlpha=1;
+  }
+  function parar(){if(raf){cancelAnimationFrame(raf);raf=0}}
+  function seguir(){if(!raf&&!document.hidden){t0=performance.now();raf=requestAnimationFrame(pintar)}}
+  document.addEventListener('visibilitychange',function(){document.hidden?parar():seguir()});
+  var rz=0;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(medir,150)});
+  medir();seguir();
+})();
