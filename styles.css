@@ -573,3 +573,5 @@ html.simple .brand h1 .brand-title{height:48px!important}
 html[data-theme="light"] .tap-run td:first-child:after{text-shadow:0 0 0 #2b3213,0 0 7px rgba(43,50,19,.6)!important}
 @keyframes parpadeo{0%,49%{opacity:1;transform:scale(1.12)}50%,100%{opacity:.08;transform:scale(.9)}}
 .tap-run td:first-child:after{display:inline-block}
+.field[hidden]{display:none!important}
+.ing-aviso{margin:12px 0;padding:11px 13px;border:1px dashed var(--line2);border-radius:10px;font-size:.8rem}

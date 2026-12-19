@@ -661,10 +661,18 @@ function ingFillEt(){
   es.selectedIndex=(prev>=0&&prev<(g.et||[]).length)?prev:0;
   document.getElementById('iswimbox').style.display=g.sw?'':'none';
   document.getElementById('iagil').parentElement.style.display=(g.noAg)?'none':'';
-  document.getElementById('iet').parentElement.style.display=g.pts?'none':'';
+  document.getElementById('iet').parentElement.style.display=(g.pts||g.id==='m45')?'none':'';
+  document.getElementById('iagef').hidden=(g.id!=='m45');
   const gd=document.getElementById('igrpdesc');while(gd.firstChild)gd.removeChild(gd.firstChild);const gb=document.createElement('b');gb.textContent=g.n;gd.appendChild(gb);gd.appendChild(document.createElement('br'));gd.appendChild(document.createTextNode(g.d));
 }
-function ingGroupChange(){ingFillEt();ingCalc()}
+function ingGroupChange(){ingFillEt();document.querySelector('.ing-all').open=(ingG().id==='m45');ingCalc()}
+function ing45Edad(){const v=parseInt(document.getElementById('iage').value,10);return isFinite(v)?v:NaN}
+function ing45Aviso(txt){
+  const box=document.getElementById('iout');while(box.firstChild)box.removeChild(box.firstChild);
+  const d=document.createElement('div');d.className='note ing-aviso';d.setAttribute('role','status');d.textContent=txt;box.appendChild(d);
+  const all=document.getElementById('iall');while(all.firstChild)all.removeChild(all.firstChild);
+  const out=document.getElementById('iresult');while(out.firstChild)out.removeChild(out.firstChild);
+}
 function ingKey(s){return s==='F'?'M':'H'}/* en la app M=hombre, F=mujer; en las tablas del Anexo III H=hombre, M=mujer */
 function ingMarks(g,s,i){s=ingKey(s);return {push:g.push[s][i],plank:g.plank[s][i],run:g.run[s][i],agil:g.agil?g.agil[s][i]:null,swim:g.sw?g.swim[s][i]:null}}
 function ingAll(g,s){
@@ -683,7 +691,8 @@ function ingCalc(){
   const g=ingG(),s=document.getElementById('isex').value;
   if(g.pts){ingPtsTable(s);const b=document.getElementById('iall');while(b.firstChild)b.removeChild(b.firstChild);document.querySelector('.ing-all').style.display='none';ingCheck();return}
   document.querySelector('.ing-all').style.display='';
-  const i=+document.getElementById('iet').value||0;
+  const i=g.id==='m45'?0:(+document.getElementById('iet').value||0);
+  if(g.id==='m45'){const ed=ing45Edad();if(!(ed>=45)){ing45Aviso(isNaN(ed)?'Introduce la edad (o el año de nacimiento).':'Con menos de 45 años no se usa esta tabla: se aplican las marcas de tu escala. Elige tu escala o cuerpo arriba.');return}}
   const m=ingMarks(g,s,i);
   const lbl=g.et[i];
   const defs=[['Flexo-extensiones',m.push+' repeticiones o más',null],['Plancha isométrica',fmtSw(m.plank)+' o más',null],['Carrera 2.000 m',fmtSec(m.run)+' o menos',null]];
@@ -697,8 +706,9 @@ function ingCalc(){
   ingCheck();
 }
 function ingCheck(){
-  const g=ingG(),s=document.getElementById('isex').value,i=g.pts?0:(+document.getElementById('iet').value||0),m=g.pts?{}:ingMarks(g,s,i);
+  const g=ingG(),s=document.getElementById('isex').value,i=(g.pts||g.id==='m45')?0:(+document.getElementById('iet').value||0),m=g.pts?{}:ingMarks(g,s,i);
   const out=document.getElementById('iresult');while(out.firstChild)out.removeChild(out.firstChild);
+  if(g.id==='m45'&&!(ing45Edad()>=45))return;
   const items=[];
   const vp=document.getElementById('ipush').value.trim();
   const vpl=document.getElementById('iplank').value.trim(),vr=document.getElementById('irun').value.trim(),va=document.getElementById('iagil').value.trim(),vs=document.getElementById('iswim').value.trim();
@@ -812,7 +822,7 @@ function ingPtsResult(out,k,pP,pPl,pR,pA){
      el año actual, salvo ahora (2026), que se usa 2027 porque la Orden se aplica desde el 1-1-2027.
      Desde 2027 en adelante usa siempre el año en curso. */
   var REF=Math.max(new Date().getFullYear(),2027),AMIN=17,AMAX=65,busy=false;
-  var P=[{a:'mage',y:'myear',i:'myinfo'},{a:'sage',y:'syear',i:'syinfo'}];
+  var P=[{a:'mage',y:'myear',i:'myinfo'},{a:'sage',y:'syear',i:'syinfo'},{a:'iage',y:'iyear',i:'iyinfo'}];
   function g(id){return document.getElementById(id)}
   function fire(el){busy=true;try{el.dispatchEvent(new Event('input',{bubbles:true}))}finally{busy=false}}
   function fromYear(p){
@@ -837,6 +847,8 @@ function ingPtsResult(out,k,pP,pPl,pR,pA){
     fromAge(p);
   });
 })();
+
+(function(){var e=document.getElementById('iage');if(e){e.addEventListener('input',function(){ingCalc()});e.addEventListener('change',function(){ingCalc()})}})();
 
 /* ===== Eventos (antes en atributos HTML; ahora sin scripts en línea) ===== */
 (function(){
