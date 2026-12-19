@@ -729,7 +729,11 @@ function ingAll(g,s){
 function ingCalc(){
   ingInit();
   const g=ingG(),s=document.getElementById('isex').value;
-  if(g.pts){ingPtsTable(s);const b=document.getElementById('iall');while(b.firstChild)b.removeChild(b.firstChild);document.querySelector('.ing-all').style.display='none';ingCheck();return}
+  if(g.pts){ingPtsTable(s);
+    /* marcas por defecto: el mínimo para sacar 1 punto según el sexo */
+    (function(){const L=PTL[ingKey(s)],set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};
+      set('ipush',String(L.push[4]));set('iplank',fmtSec(L.plank[4]));set('irun',fmtSec(L.run[4]));set('iagil',L.agil[4].toFixed(1).replace('.',','))})();
+const b=document.getElementById('iall');while(b.firstChild)b.removeChild(b.firstChild);document.querySelector('.ing-all').style.display='none';ingCheck();return}
   document.querySelector('.ing-all').style.display='';
   const i=g.id==='m45'?0:(+document.getElementById('iet').value||0);
   if(g.id==='m45'){const ed=ing45Edad();if(!(ed>=45)){ing45Aviso(isNaN(ed)?'Introduce la edad (o el año de nacimiento).':'Con menos de 45 años no se usa esta tabla: se aplican las marcas de tu escala.');return}}
@@ -783,14 +787,6 @@ function ingPtsTable(s){
   [['Flexiones','push'],['Plancha','plank'],['Carrera 2.000 m','run'],['Agilidad (s)','agil']].forEach(r=>{const tr=t.insertRow();tr.insertCell().textContent=r[0];PTS[k][r[1]].forEach(v=>{tr.insertCell().textContent=v})});
   const w=document.createElement('div');w.className='ing-scroll';w.appendChild(t);
   while(box.firstChild)box.removeChild(box.firstChild);
-  /* mínimo para sacar 1 punto, hombres y mujeres a la vez */
-  const lab1=document.createElement('div');lab1.className='ing-sub';lab1.textContent='Mínimo para sacar 1 punto';box.appendChild(lab1);
-  const m1=document.createElement('table');m1.className='ing-min1';const h1=m1.insertRow();
-  ['Prueba','Hombres','Mujeres'].forEach(x=>{const th=document.createElement('th');th.textContent=x;h1.appendChild(th)});
-  const f=(t,v)=>t==='push'?v+' repeticiones o más':(t==='plank'?fmtSec(v)+' o más':(t==='run'?fmtSec(v)+' o menos':v.toFixed(1).replace('.',',')+' s o menos'));
-  [['Flexiones','push'],['Plancha','plank'],['Carrera 2.000 m','run'],['Agilidad','agil']].forEach(r=>{const tr=m1.insertRow();tr.insertCell().textContent=r[0];const same=PTL.H[r[1]][4]===PTL.M[r[1]][4];tr.insertCell().textContent=f(r[1],PTL.H[r[1]][4]);tr.insertCell().textContent=same?'= igual (BOE)':f(r[1],PTL.M[r[1]][4])});
-  box.appendChild(m1);
-  const lab2=document.createElement('div');lab2.className='ing-sub';lab2.textContent='Tabla de puntos · '+(k==='M'?'mujeres':'hombres');box.appendChild(lab2);
   box.appendChild(w);
 }
 function ingPtsResult(out,k,pP,pPl,pR,pA){
