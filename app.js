@@ -1183,40 +1183,27 @@ function ingPtsResult(out,k,pP,pPl,pR,pA){
     cx.globalAlpha=1;
   }
   function rnd(a,b){return a+Math.random()*(b-a)}
-  var cur=null,pend=0;
-  function dibuja(){
-    pend=0;if(!cx)return;
-    cx.clearRect(0,0,innerWidth,innerHeight);
-    if(!cur)return;
-    var el=cur.el;
-    if(!el.isConnected||!el.classList.contains('active')||!el.getClientRects().length){cur=null;return}
-    var r=el.getBoundingClientRect();
-    if(r.bottom<0||r.top>innerHeight){return}
-    cx.save();
-    /* el rayo nunca sale del botón (con un pequeño margen para el brillo) */
-    cx.beginPath();cx.rect(r.left-12,r.top-12,r.width+24,r.height+24);cx.clip();
-    cx.translate(r.left,r.top);
-    pinta(cur.rel,cur.alfa,cur.g);
-    cx.restore();
-  }
-  function replanta(){if(cur&&!pend){pend=requestAnimationFrame(dibuja)}}
-  window.addEventListener('scroll',replanta,{passive:true,capture:true});
-  window.addEventListener('resize',replanta);
+  /* el rayo vive DENTRO del botón (un lienzo hijo): se mueve con él al desplazar y nunca se sale */
   function descarga(){
     if((!forzado&&!root.classList.contains('nevado'))||document.hidden){espera();return}
     var el=objetivo();if(!el){espera();return}
-    if(!cv)crea();
+    var lz=document.createElement('canvas');lz.className='rayo-boton';lz.setAttribute('aria-hidden','true');
+    var d=Math.min(window.devicePixelRatio||1,2),W=el.clientWidth,H=el.clientHeight;
+    lz.width=Math.round(W*d);lz.height=Math.round(H*d);
+    el.appendChild(lz);var c2=lz.getContext('2d');c2.setTransform(d,0,0,d,0,0);
+    cx=c2;
     var P={n:Math.round(rnd(9,20)),dt:rnd(55,115),dir:Math.random()<.5?-1:1,span:rnd(0.14,0.55),
            way:Math.floor(rnd(0,4)),jit:rnd(0.35,0.95),kink:rnd(0.06,0.34),paso:rnd(6,14),g:rnd(0.9,1.35),
            avance:rnd(0.04,0.17),parpadeo:Math.random()<.4};
     var i=0,t0=Math.random();
+    function fin(){if(lz.parentNode)lz.parentNode.removeChild(lz);espera()}
     (function frame(){
-      if(i>=P.n||!el.isConnected||!el.classList.contains('active')){cur=null;dibuja();espera();return}
-      var r=el.getBoundingClientRect();
+      if(i>=P.n||!el.isConnected||!el.classList.contains('active')){fin();return}
+      c2.clearRect(0,0,W,H);
       var alfa=1-Math.pow(i/P.n,1.6)*0.75;
       if(P.parpadeo&&Math.random()<.22)alfa*=0.35;
-      var pts=trazo({left:0,right:r.width,top:0,bottom:r.height,width:r.width,height:r.height},t0+P.dir*i*P.avance,P);
-      cur={el:el,rel:pts,alfa:alfa,g:P.g};dibuja();
+      var pts=trazo({left:0,right:W,top:0,bottom:H,width:W,height:H},t0+P.dir*i*P.avance,P);
+      cx=c2;pinta(pts,alfa,P.g*0.8);
       i++;timer=setTimeout(frame,P.dt*rnd(0.7,1.3));
     })();
   }
