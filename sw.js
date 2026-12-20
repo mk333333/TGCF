@@ -2,13 +2,13 @@
    Estrategia: red primero y copia local como respaldo (así se ven las actualizaciones
    en cuanto hay conexión y la app sigue funcionando sin ella).
    Si cambias algún archivo, sube también este y aumenta VERSION. */
-const VERSION = 'tgcf-v98';
+const VERSION = 'tgcf-v99';
 const ARCHIVOS = [
   './',
   'index.html',
   'styles.css?v=95',
   'boot.js?v=20',
-  'app.js?v=56',
+  'app.js?v=57',
   'manifest.webmanifest',
   'icons/icon-192.png',
   'icons/icon-512.png',

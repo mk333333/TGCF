@@ -1147,7 +1147,7 @@ function ingPtsResult(out,k,pP,pPl,pR,pA){
     var l=document.querySelectorAll('.segbtn.active'),v=[];
     for(var i=0;i<l.length;i++){
       var r=l[i].getBoundingClientRect();
-      if(r.width>10&&r.height>10&&r.bottom>0&&r.top<innerHeight&&l[i].getClientRects().length)v.push(r);
+      if(r.width>10&&r.height>10&&r.bottom>0&&r.top<innerHeight&&l[i].getClientRects().length)v.push(l[i]);
     }
     return v.length?v[Math.floor(Math.random()*v.length)]:null;
   }
@@ -1183,22 +1183,40 @@ function ingPtsResult(out,k,pP,pPl,pR,pA){
     cx.globalAlpha=1;
   }
   function rnd(a,b){return a+Math.random()*(b-a)}
+  var cur=null,pend=0;
+  function dibuja(){
+    pend=0;if(!cx)return;
+    cx.clearRect(0,0,innerWidth,innerHeight);
+    if(!cur)return;
+    var el=cur.el;
+    if(!el.isConnected||!el.classList.contains('active')||!el.getClientRects().length){cur=null;return}
+    var r=el.getBoundingClientRect();
+    if(r.bottom<0||r.top>innerHeight){return}
+    cx.save();
+    /* el rayo nunca sale del botón (con un pequeño margen para el brillo) */
+    cx.beginPath();cx.rect(r.left-12,r.top-12,r.width+24,r.height+24);cx.clip();
+    cx.translate(r.left,r.top);
+    pinta(cur.rel,cur.alfa,cur.g);
+    cx.restore();
+  }
+  function replanta(){if(cur&&!pend){pend=requestAnimationFrame(dibuja)}}
+  window.addEventListener('scroll',replanta,{passive:true,capture:true});
+  window.addEventListener('resize',replanta);
   function descarga(){
     if((!forzado&&!root.classList.contains('nevado'))||document.hidden){espera();return}
-    var r0=objetivo();if(!r0){espera();return}
+    var el=objetivo();if(!el){espera();return}
     if(!cv)crea();
-    /* cada descarga tiene su propio carácter: duración, ritmo, recorrido y forma */
     var P={n:Math.round(rnd(9,20)),dt:rnd(55,115),dir:Math.random()<.5?-1:1,span:rnd(0.14,0.55),
            way:Math.floor(rnd(0,4)),jit:rnd(0.35,0.95),kink:rnd(0.06,0.34),paso:rnd(6,14),g:rnd(0.9,1.35),
            avance:rnd(0.04,0.17),parpadeo:Math.random()<.4};
     var i=0,t0=Math.random();
     (function frame(){
-      var r=objetivo()||r0;
-      cx.clearRect(0,0,innerWidth,innerHeight);
-      if(i>=P.n){espera();return}
+      if(i>=P.n||!el.isConnected||!el.classList.contains('active')){cur=null;dibuja();espera();return}
+      var r=el.getBoundingClientRect();
       var alfa=1-Math.pow(i/P.n,1.6)*0.75;
       if(P.parpadeo&&Math.random()<.22)alfa*=0.35;
-      pinta(trazo(r,t0+P.dir*i*P.avance,P),alfa,P.g);
+      var pts=trazo({left:0,right:r.width,top:0,bottom:r.height,width:r.width,height:r.height},t0+P.dir*i*P.avance,P);
+      cur={el:el,rel:pts,alfa:alfa,g:P.g};dibuja();
       i++;timer=setTimeout(frame,P.dt*rnd(0.7,1.3));
     })();
   }
