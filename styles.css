@@ -767,3 +767,6 @@ html.nevado .nieve-cap:before{background:
  radial-gradient(ellipse 70px 9px at 66% 34px,rgba(170,200,226,.5),transparent 75%),
  linear-gradient(180deg,#ffffff 0,#f7fbff 34%,#e4f0fa 66%,#c4dcee 100%)}
 .rayo-lienzo{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
+/* sol y luna sin recuadro */
+.theme-btn,html[data-theme="light"] .theme-btn,.theme-btn:hover,html[data-theme="light"] .theme-btn:hover{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+.theme-btn{font-size:2rem}
