@@ -1271,3 +1271,17 @@ function ingPtsResult(out,k,pP,pPl,pR,pA){
     var r=el.getBoundingClientRect();rafaga(r.left+r.width/2,r.top+r.height/2);
   },true);
 }catch(e){}})();
+
+
+/* ===== Pantalla de carga: se retira cuando todo está listo ===== */
+(function(){try{
+  var c=document.getElementById('carga');if(!c)return;
+  var t0=(window.performance&&performance.now)?performance.now():0,hecho=false;
+  function quita(){
+    if(hecho)return;hecho=true;
+    var resto=Math.max(0,450-(((window.performance&&performance.now)?performance.now():0)-t0));
+    setTimeout(function(){c.classList.add('listo');setTimeout(function(){if(c.parentNode)c.parentNode.removeChild(c)},600)},resto);
+  }
+  if(document.readyState==='complete')quita();else window.addEventListener('load',quita);
+  setTimeout(quita,3500);
+}catch(e){var c2=document.getElementById('carga');if(c2)c2.style.display='none'}})();

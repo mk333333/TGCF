@@ -773,3 +773,11 @@ html.nevado .nieve-cap:before{background:
 .chispas-lienzo{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:70}
 .segbtn{position:relative}
 .rayo-boton{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3}
+
+/* pantalla de carga: fondo de camuflaje hasta que la app está lista */
+#carga{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#4e5842 url(icons/fondo-camo.webp?v=1) center/cover no-repeat;transition:opacity .45s ease,visibility .45s;animation:carga-fuera .45s ease 7s forwards}
+#carga img{width:132px;height:132px;object-fit:contain;filter:drop-shadow(0 6px 18px rgba(0,0,0,.55));animation:carga-latido 1.6s ease-in-out infinite}
+#carga.listo{opacity:0;visibility:hidden}
+@keyframes carga-latido{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes carga-fuera{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#carga img{animation:none}}
