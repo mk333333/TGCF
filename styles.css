@@ -766,3 +766,4 @@ html.nevado .nieve-cap:before{background:
  radial-gradient(ellipse 60px 10px at 31% 30px,rgba(176,204,228,.55),transparent 75%),
  radial-gradient(ellipse 70px 9px at 66% 34px,rgba(170,200,226,.5),transparent 75%),
  linear-gradient(180deg,#ffffff 0,#f7fbff 34%,#e4f0fa 66%,#c4dcee 100%)}
+.rayo-lienzo{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
