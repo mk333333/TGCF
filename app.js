@@ -1129,7 +1129,8 @@ function ingPtsResult(out,k,pP,pPl,pR,pA){
 
 /* ===== Modo nevado: rayo azul sobre el botón de sexo seleccionado ===== */
 (function(){try{
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var forzado=/[?&]rayo=1/.test(location.search);
+  if(!forzado&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var root=document.documentElement;
   var cv=null,cx=null,dpr=1,activo=false,timer=0;
   function crea(){
@@ -1180,7 +1181,7 @@ function ingPtsResult(out,k,pP,pPl,pR,pA){
     cx.globalAlpha=1;
   }
   function descarga(){
-    if(!root.classList.contains('nevado')||document.hidden){espera();return}
+    if((!forzado&&!root.classList.contains('nevado'))||document.hidden){espera();return}
     var r0=objetivo();if(!r0){espera();return}
     if(!cv)crea();
     var n=6+Math.floor(Math.random()*3),i=0,t0=Math.random();
