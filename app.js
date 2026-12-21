@@ -1122,7 +1122,7 @@ function ingPtsResult(out,k,pP,pPl,pR,pA){
     const a=document.getElementById(p[0]),y=document.getElementById(p[1]);if(!a||!y)return;
     const pair=a.closest('.agepair');if(!pair)return;
     const h=document.createElement('div');h.className='rango';
-    h.textContent='Edad: de 17 a 65 años · Año de nacimiento: de '+C[p[1]].min+' a '+C[p[1]].max;
+    h.textContent='Edad: de 17 a 65 años · Año de nacimiento: de '+C[p[1]].min+' a '+C[p[1]].max+' (la edad que tendrás en '+REFY+')';
     pair.parentNode.insertBefore(h,pair.nextSibling);
   });
 }catch(e){}})();
