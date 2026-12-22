@@ -781,3 +781,10 @@ html.nevado .nieve-cap:before{background:
 @keyframes carga-latido{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @keyframes carga-fuera{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){#carga img{animation:none}}
+
+/* flechas de subir/bajar más grandes */
+.stepbtns{width:56px!important;gap:4px}
+.stepwrap input{padding-right:68px!important}
+.stepbtn{font-size:1.25rem!important;border-radius:9px;border-width:2px!important}
+html.simple .stepbtns{width:62px!important}html.simple .stepwrap input{padding-right:74px!important}
+@media(max-width:380px){.stepbtns,html.simple .stepbtns{width:54px!important}.stepwrap input,html.simple .stepwrap input{padding-right:64px!important}}

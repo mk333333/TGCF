@@ -314,6 +314,14 @@ const agilRows=`11.6 100 100 100 100 100 100 100 100 100 100
 18.8 0 0 0 1 0 3 0 5 0 7
 18.9 0 0 0 0 0 2 0 4 0 6
 19 0 0 0 0 0 0 0 0 0 0`.split('\n').map(x=>{let a=x.split(' ');return [parseFloat(a[0]),a.slice(1).map(Number)]});
+/* Coherencia de las tablas: una marca mejor nunca puede puntuar menos que una peor.
+   El BOE publica dos erratas (agilidad 41-45 mujeres: 13,6 s=98 y 13,7 s=96 pero 13,8 s=100;
+   carrera 31-35 mujeres: 16:22=1 pero 16:30=2). Se aplica la envolvente monótona por columna
+   (de la marca más lenta a la más rápida), que solo corrige esos puntos. */
+(function(){[agilRows,runRows].forEach(function(rows){
+  const n=rows[0][1].length;
+  for(let c=0;c<n;c++)for(let i=rows.length-2;i>=0;i--)if(rows[i][1][c]<rows[i+1][1][c])rows[i][1][c]=rows[i+1][1][c];
+})})();
 /* ===== LÍMITES Y VALIDACIÓN (rango = primera y última marca del Anexo II) ===== */
 const LIM={age:[17,65],push:[0,500],plank:[0,3599],run:[180,3599],agil:[5,60]};   /* límites de sentido común: fuera de tabla se puntúa 0 o 100 */
 const LIM_TXT={age:'17–65 años',push:'0–500 rep.',plank:'0:00–59:59',run:'3:00–59:59',agil:'5,0–60,0 s'};
